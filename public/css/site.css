@@ -126,3 +126,34 @@
   max-width: var(--nb-max);
   margin: 0 auto;
 }
+
+/* Hero illustration: text on the left, office on the right. Stacks on narrow screens. */
+.site-hero {
+  position: relative;
+}
+.site-hero > :not(.site-hero-art) {
+  max-width: 52%;
+}
+.site-hero .site-stats {
+  gap: calc(var(--nb-space) * 4);
+}
+.site-hero-art {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--nb-space) * 4);
+  width: min(44%, 520px);
+  height: auto;
+  transform: translateY(-50%);
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(12, 15, 16, 0.08);
+}
+@media (max-width: 960px) {
+  .site-hero > :not(.site-hero-art) { max-width: none; }
+  .site-hero-art {
+    position: static;
+    width: 100%;
+    max-width: 520px;
+    margin-top: calc(var(--nb-space) * 4);
+    transform: none;
+  }
+}
