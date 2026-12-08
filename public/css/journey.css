@@ -4,7 +4,7 @@
   gap: 4px;
   min-width: 0;
   /* Pull the content up so the controls stay above the fold at 1280x720. */
-  margin-top: calc(var(--nb-space) * -8);
+  margin-top: calc(var(--nb-space) * -10);
 }
 .journey [hidden] { display: none !important; }
 
@@ -125,15 +125,15 @@
   color: var(--nb-text);
 }
 
-/* Avatars: initials only. Person, agent or platform by kind. */
+/* Avatars: a role icon, or initials as a fallback. Person, agent or platform by kind. */
 .journey-avatar {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   font-family: var(--nb-font-code);
   font-size: 9px;
@@ -230,7 +230,7 @@
   position: absolute;
   left: calc(50% / var(--journey-cols, 9));
   right: calc(50% / var(--journey-cols, 9));
-  top: 46px;
+  top: 40px;
   height: 2px;
   background: var(--nb-border);
 }
@@ -242,7 +242,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 34px 4px 6px;
+  padding: 28px 4px 4px;
   background: none;
   border: 0;
   border-radius: var(--nb-radius);
@@ -354,9 +354,9 @@
   border: 1px solid var(--nb-border);
   border-left: 4px solid var(--nb-violet-600);
   border-radius: var(--nb-radius);
-  /* Sized for the "Write the ticket" overview (the tallest panel: 32px people row, one-line
-     body, two-column overview), so the controls do not jump when stepping off it. */
-  min-height: 248px;
+  /* Shorter panel so the controls end at 710px or less at 1280x720. Check the tallest panel
+     ("Write the ticket" overview) on the preview: if it grows past this, the controls shift. */
+  min-height: 196px;
 }
 .journey-panel-head {
   display: flex;
@@ -540,3 +540,18 @@
 @media (prefers-reduced-motion: reduce) {
   .journey-token-layer { transition: none; }
 }
+
+/* Keep every band on one line, so a long tool name never adds a row. */
+.journey-band {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Role icons inside avatars. */
+.journey-avatar-icon svg {
+  width: 64%;
+  height: 64%;
+  display: block;
+}
+.journey-avatar-lg.journey-avatar-icon svg { width: 58%; height: 58%; }

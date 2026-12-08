@@ -49,7 +49,8 @@ test("toolBands for the real journey data", () => {
   assert.deepEqual(toolBands(site.journey.steps), [
     { tool: "Linear", from: 0, to: 1 },
     { tool: "Upsun Dispatch", from: 2, to: 3 },
-    { tool: "GitHub", from: 4, to: 5 },
+    { tool: "GitHub", from: 4, to: 4 },
+    { tool: "Upsun Dispatch", from: 5, to: 5 },
     { tool: "Upsun Cloud", from: 6, to: 6 },
     { tool: "GitHub", from: 7, to: 7 },
     { tool: "Upsun Cloud", from: 8, to: 8 },
@@ -140,10 +141,11 @@ test("toolBands for the cloud and dispatch routes", () => {
   assert.deepEqual(toolBands(dispatch.steps), [
     { tool: "Linear", from: 0, to: 1 },
     { tool: "Upsun Dispatch", from: 2, to: 3 },
-    { tool: "GitHub", from: 4, to: 5 },
-    { tool: "Your CI and hosting", from: 6, to: 6 },
+    { tool: "GitHub", from: 4, to: 4 },
+    { tool: "Upsun Dispatch", from: 5, to: 5 },
+    { tool: "Your pipeline", from: 6, to: 6 },
     { tool: "GitHub", from: 7, to: 7 },
-    { tool: "Your CI and hosting", from: 8, to: 8 },
+    { tool: "Your pipeline", from: 8, to: 8 },
   ]);
 });
 
@@ -180,7 +182,7 @@ test("toolColor gives one color per tool", () => {
   assert.equal(toolColor("Your team"), "pink");
   assert.equal(toolColor("Upsun Dispatch"), "violet");
   assert.equal(toolColor("Upsun Cloud"), "violet");
-  assert.equal(toolColor("Your CI and hosting"), null);
+  assert.equal(toolColor("Your pipeline"), null);
   assert.equal(toolColor(undefined), null);
   assert.equal(toolColor(""), null);
 });
