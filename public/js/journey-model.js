@@ -70,3 +70,33 @@ export function sectionInView(rect, viewportHeight) {
   const visible = Math.min(bottom, vh) - Math.max(top, 0);
   return visible >= vh / 2;
 }
+
+// The cast entries for one step, in order. Unknown ids are skipped.
+export function peopleFor(who, routeId, stepId, cast) {
+  const ids = who?.[routeId]?.[stepId];
+  if (!Array.isArray(ids) || !Array.isArray(cast)) return [];
+  const people = [];
+  ids.forEach((id) => {
+    const person = cast.find((entry) => entry && entry.id === id);
+    if (person) people.push(person);
+  });
+  return people;
+}
+
+// The ticket status at a step, or "In progress" when the data has none.
+export function ticketStatus(detail, stepId) {
+  const status = detail?.statusByStep?.[stepId];
+  return typeof status === "string" && status ? status : "In progress";
+}
+
+// One color per tool, the same on every route. Null for an unknown tool.
+export function toolColor(tool) {
+  switch (tool) {
+    case "Linear": return "orange";
+    case "GitHub": return "blue";
+    case "Your team": return "pink";
+    case "Upsun Dispatch":
+    case "Upsun Cloud": return "violet";
+    default: return null;
+  }
+}
