@@ -43,6 +43,14 @@ function renderHero(site) {
   const button = el("a", "site-button", text(site, "copy.hero.cta"));
   button.href = "#journey";
   hero.append(button);
+
+  // Decorative illustration: the SVG carries its own title, so the image itself is silent.
+  const art = el("img", "site-hero-art");
+  art.src = "/img/hero-office.svg";
+  art.alt = "";
+  art.width = 560;
+  art.height = 400;
+  hero.append(art);
 }
 
 function renderCta(site) {

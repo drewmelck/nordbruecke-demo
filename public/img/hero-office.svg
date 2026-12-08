@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="nb-hero-title">
+  <title id="nb-hero-title">Nordbrücke's office: a team and a small agent at work, with a bridge over the water outside the window</title>
+  <style>
+    .nb-cursor { animation: nb-blink 1.2s steps(1) infinite; }
+    .nb-bot-eye { animation: nb-look 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .nb-steam { animation: nb-steam 3s ease-in-out infinite; }
+    @keyframes nb-blink { 50% { opacity: 0; } }
+    @keyframes nb-look { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.15); } }
+    @keyframes nb-steam { 0%, 100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 0.7; transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { .nb-cursor, .nb-bot-eye, .nb-steam { animation: none; } }
+  </style>
+
+  <!-- Room -->
+  <rect x="0" y="0" width="560" height="400" rx="28" fill="#FFFFFF"/>
+  <rect x="0" y="318" width="560" height="82" fill="#ECEDEE"/>
+  <path d="M0 318h560" stroke="#D8DBDC" stroke-width="2"/>
+  <path d="M60 340h120M220 360h160M420 344h110" stroke="#D8DBDC" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Window: fjord, mountains and the bridge -->
+  <g>
+    <rect x="34" y="34" width="300" height="214" rx="10" fill="#BFB5FF" fill-opacity="0.35"/>
+    <circle cx="276" cy="82" r="16" fill="#D5F800"/>
+    <path d="M34 186l52-62 36 34 48-70 62 76 34-30 68 52v12H34z" fill="#6046FF" fill-opacity="0.25"/>
+    <path d="M154 88l-14 20 10-4 8 8 8-10z" fill="#FFFFFF"/>
+    <path d="M86 124l-10 12 8-3 6 5 5-6z" fill="#FFFFFF"/>
+    <rect x="34" y="198" width="300" height="50" fill="#00D0EC" fill-opacity="0.35"/>
+    <path d="M56 216h40M150 232h56M236 214h46" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <!-- Cable-stayed bridge -->
+    <g stroke="#0C0F10" stroke-linecap="round">
+      <path d="M34 192h300" stroke-width="5"/>
+      <path d="M128 192l12-74 12 74" stroke-width="4" fill="none"/>
+      <path d="M232 192l12-74 12 74" stroke-width="4" fill="none"/>
+      <g stroke-width="1.5" opacity="0.8">
+        <path d="M140 124L78 192M140 124L96 192M140 124L114 192M140 124L166 192M140 124L184 192M140 124L202 192"/>
+        <path d="M244 124L182 192M244 124L200 192M244 124L218 192M244 124L270 192M244 124L288 192M244 124L306 192"/>
+      </g>
+      <path d="M134 192v8M146 192v8M238 192v8M250 192v8" stroke-width="3"/>
+    </g>
+    <!-- Frame and mullions -->
+    <rect x="34" y="34" width="300" height="214" rx="10" fill="none" stroke="#0C0F10" stroke-width="4"/>
+    <path d="M184 34v214M34 141h300" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M28 252h312" stroke="#0C0F10" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pendant lamp -->
+  <path d="M440 0v54" stroke="#0C0F10" stroke-width="2"/>
+  <path d="M414 76a26 22 0 0 1 52 0z" fill="#6046FF"/>
+  <rect x="436" y="76" width="8" height="5" rx="2" fill="#D5F800"/>
+
+  <!-- Board with ticket cards -->
+  <g>
+    <rect x="368" y="104" width="164" height="128" rx="10" fill="#ECEDEE" stroke="#0C0F10" stroke-width="3"/>
+    <path d="M422 112v112M478 112v112" stroke="#D8DBDC" stroke-width="2"/>
+    <rect x="378" y="118" width="36" height="22" rx="4" fill="#FF4A11"/>
+    <rect x="378" y="146" width="36" height="22" rx="4" fill="#E81CEC"/>
+    <rect x="432" y="118" width="36" height="22" rx="4" fill="#6046FF"/>
+    <rect x="488" y="118" width="36" height="22" rx="4" fill="#00D0EC"/>
+    <rect x="488" y="146" width="36" height="22" rx="4" fill="#D5F800" stroke="#0C0F10" stroke-width="1.5"/>
+    <path d="M384 126h22M384 132h14M438 126h22M494 126h22M384 154h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Plant -->
+  <g>
+    <path d="M38 318l6-38h36l6 38z" fill="#E81CEC"/>
+    <path d="M62 280c-4-20-18-30-30-34 6 14 14 26 30 34zM62 280c2-24 14-36 28-40-4 16-12 30-28 40zM62 280c-1-18 0-30 4-44 6 14 4 30-4 44z" fill="#00D0EC"/>
+  </g>
+
+  <!-- Desk -->
+  <g>
+    <rect x="120" y="262" width="300" height="10" rx="4" fill="#0C0F10"/>
+    <path d="M140 272v46M400 272v46" stroke="#0C0F10" stroke-width="6" stroke-linecap="round"/>
+    <!-- Monitor with code -->
+    <rect x="236" y="184" width="104" height="70" rx="6" fill="#0C0F10"/>
+    <rect x="242" y="190" width="92" height="56" rx="3" fill="#252D31"/>
+    <path d="M250 202h30M250 212h50M258 222h36M250 232h24" stroke="#BFB5FF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M286 202h20" stroke="#D5F800" stroke-width="3" stroke-linecap="round"/>
+    <rect class="nb-cursor" x="278" y="228" width="7" height="8" fill="#D5F800"/>
+    <path d="M280 254l-6 8h32l-6-8z" fill="#0C0F10"/>
+    <!-- Coffee -->
+    <rect x="352" y="244" width="16" height="18" rx="3" fill="#FF4A11"/>
+    <path d="M368 248h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#FF4A11" stroke-width="2"/>
+    <path class="nb-steam" d="M356 238c-3-4 3-6 0-10M364 238c-3-4 3-6 0-10" fill="none" stroke="#8B9397" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Developer at the desk, seen from behind -->
+  <g>
+    <path d="M186 318v-22a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v22" fill="#252D31"/>
+    <path d="M190 292c0-26 14-38 26-38s26 12 26 38z" fill="#6046FF"/>
+    <circle cx="216" cy="238" r="16" fill="#0C0F10"/>
+    <path d="M238 274l16-10" stroke="#6046FF" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Agent on the desk -->
+  <g>
+    <path d="M128 262v-6h40v6" fill="#0C0F10"/>
+    <path d="M148 216v-10" stroke="#0C0F10" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="148" cy="204" r="4" fill="#D5F800"/>
+    <rect x="128" y="216" width="40" height="32" rx="10" fill="#0C0F10"/>
+    <rect class="nb-bot-eye" x="137" y="227" width="7" height="9" rx="3" fill="#BFB5FF"/>
+    <rect class="nb-bot-eye" x="152" y="227" width="7" height="9" rx="3" fill="#BFB5FF"/>
+    <rect x="132" y="250" width="32" height="8" rx="3" fill="#252D31"/>
+  </g>
+
+  <!-- Project lead at the board, holding a tablet -->
+  <g>
+    <path d="M430 318l4-52h28l4 52z" fill="#252D31"/>
+    <path d="M424 280c0-30 12-44 24-44s24 14 24 44z" fill="#FF4A11"/>
+    <circle cx="448" cy="220" r="15" fill="#0C0F10"/>
+    <path d="M436 214a13 13 0 0 1 24 0" fill="none" stroke="#ECEDEE" stroke-width="3" stroke-linecap="round"/>
+    <rect x="404" y="250" width="26" height="34" rx="4" fill="#FFFFFF" stroke="#0C0F10" stroke-width="3"/>
+    <path d="M410 260h14M410 267h10M410 274h12" stroke="#6046FF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M428 266l-6 6" stroke="#FF4A11" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rug -->
+  <rect x="200" y="356" width="200" height="16" rx="8" fill="#BFB5FF" fill-opacity="0.6"/>
+</svg>
