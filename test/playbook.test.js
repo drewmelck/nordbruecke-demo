@@ -48,16 +48,26 @@ test("repoChips gives a null cloud for an unknown region and does not throw", ()
   assert.deepEqual(repoChips({}), []);
 });
 
+// Fixed fixture, so updating proof.json after each merge never breaks the tests.
+const fixture = {
+  items: [
+    { issue: "A-1", wave: 1, pr: null, merged: false },
+    { issue: "A-2", wave: 2, pr: null, merged: false },
+    { issue: "A-3", wave: 3, pr: null, merged: false },
+    { issue: "A-4", wave: 3, pr: null, merged: false },
+  ],
+};
+
 test("summarizeProof counts issues, pull requests and merges", () => {
-  assert.deepEqual(summarizeProof(seed), { issues: 6, withPr: 0, merged: 0 });
-  const items = seed.items.map((item, index) =>
+  assert.deepEqual(summarizeProof(fixture), { issues: 4, withPr: 0, merged: 0 });
+  const items = fixture.items.map((item, index) =>
     index === 0
-      ? { ...item, pr: "https://github.com/drewmelck/nordbruecke-demo/pull/1", merged: true }
+      ? { ...item, pr: "https://example.test/pull/1", merged: true }
       : index === 1
-        ? { ...item, pr: "https://github.com/drewmelck/nordbruecke-demo/pull/2" }
+        ? { ...item, pr: "https://example.test/pull/2" }
         : item,
   );
-  assert.deepEqual(summarizeProof({ ...seed, items }), { issues: 6, withPr: 2, merged: 1 });
+  assert.deepEqual(summarizeProof({ items }), { issues: 4, withPr: 2, merged: 1 });
 });
 
 test("summarizeProof returns zeros for empty or missing input", () => {
@@ -68,11 +78,11 @@ test("summarizeProof returns zeros for empty or missing input", () => {
   assert.deepEqual(summarizeProof(undefined), zeros);
 });
 
-test("groupByWave groups the seed into three ascending waves", () => {
-  const groups = groupByWave(seed.items);
+test("groupByWave groups items into ascending waves", () => {
+  const groups = groupByWave(fixture.items);
   assert.deepEqual(groups.map((g) => g.wave), [1, 2, 3]);
-  assert.deepEqual(groups.map((g) => g.items.length), [1, 1, 4]);
-  assert.deepEqual(groups[2].items.map((i) => i.issue), ["DRE-14", "DRE-15", "DRE-16", "DRE-17"]);
+  assert.deepEqual(groups.map((g) => g.items.length), [1, 1, 2]);
+  assert.deepEqual(groups[2].items.map((i) => i.issue), ["A-3", "A-4"]);
 });
 
 test("groupByWave sorts unsorted input and does not mutate it", () => {
@@ -101,5 +111,11 @@ test("the seed proof.json has the expected shape", () => {
     assert.ok(Number.isInteger(item.wave));
     assert.ok(item.pr === null || typeof item.pr === "string");
     assert.equal(typeof item.merged, "boolean");
+  }
+});
+
+test("proof.json: every merged item links its pull request", () => {
+  for (const item of seed.items) {
+    if (item.merged) assert.ok(item.pr, `${item.issue} is merged but has no pull request`);
   }
 });

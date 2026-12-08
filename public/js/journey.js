@@ -23,12 +23,11 @@ function ensureStyles() {
 }
 
 function bandColors(bands) {
-  let rotation = 0;
+  const byTool = new Map();
   return bands.map((band) => {
     if (VIOLET_TOOLS.has(band.tool)) return "violet";
-    const color = ROTATION[rotation % ROTATION.length];
-    rotation += 1;
-    return color;
+    if (!byTool.has(band.tool)) byTool.set(band.tool, ROTATION[byTool.size % ROTATION.length]);
+    return byTool.get(band.tool);
   });
 }
 

@@ -2,11 +2,12 @@
   "repo": "https://github.com/drewmelck/nordbruecke-demo",
   "updated": "2026-12-08",
   "items": [
-    { "issue": "DRE-12", "title": "Scaffold the site: static server, Upsun config, page shell and repo rules", "url": "https://linear.app/drewmelck/issue/DRE-12", "wave": 1, "pr": null, "merged": false },
-    { "issue": "DRE-13", "title": "Add the content data file and its tests", "url": "https://linear.app/drewmelck/issue/DRE-13", "wave": 2, "pr": null, "merged": false },
-    { "issue": "DRE-14", "title": "Build the estate view", "url": "https://linear.app/drewmelck/issue/DRE-14", "wave": 3, "pr": null, "merged": false },
-    { "issue": "DRE-15", "title": "Build the ticket journey", "url": "https://linear.app/drewmelck/issue/DRE-15", "wave": 3, "pr": null, "merged": false },
-    { "issue": "DRE-16", "title": "Add presenter controls", "url": "https://linear.app/drewmelck/issue/DRE-16", "wave": 3, "pr": null, "merged": false },
-    { "issue": "DRE-17", "title": "Build the playbook and proof sections", "url": "https://linear.app/drewmelck/issue/DRE-17", "wave": 3, "pr": null, "merged": false }
+    { "issue": "DRE-12", "title": "Scaffold the site: static server, Upsun config, page shell and repo rules", "url": "https://linear.app/drewmelck/issue/DRE-12", "wave": 1, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/1", "merged": true },
+    { "issue": "DRE-13", "title": "Add the content data file and its tests", "url": "https://linear.app/drewmelck/issue/DRE-13", "wave": 1, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/2", "merged": true },
+    { "issue": "DRE-14", "title": "Build the estate view", "url": "https://linear.app/drewmelck/issue/DRE-14", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/6", "merged": true },
+    { "issue": "DRE-15", "title": "Build the ticket journey", "url": "https://linear.app/drewmelck/issue/DRE-15", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/4", "merged": true },
+    { "issue": "DRE-16", "title": "Add presenter controls", "url": "https://linear.app/drewmelck/issue/DRE-16", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/7", "merged": true },
+    { "issue": "DRE-17", "title": "Build the playbook and proof sections", "url": "https://linear.app/drewmelck/issue/DRE-17", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/5", "merged": true },
+    { "issue": "DRE-18", "title": "Fix: hero and CTA don't load the content file", "url": "https://linear.app/drewmelck/issue/DRE-18", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/3", "merged": true }
   ]
 }
