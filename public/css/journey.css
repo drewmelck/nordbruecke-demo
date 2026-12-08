@@ -653,3 +653,7 @@
   font-size: 12px;
   white-space: nowrap;
 }
+
+/* Linear in neutral grey and your own team in deep blue, so no two warm colors sit side by side. */
+.journey-band-grey { background: var(--nb-neutral-500); color: var(--nb-white); }
+.journey-band-navy { background: #0B6FB8; color: var(--nb-white); }
