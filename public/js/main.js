@@ -15,7 +15,7 @@ function text(site, path) {
 async function loadSite() {
   try {
     const mod = await import("/data/site.js");
-    return mod.default || mod.site || null;
+    return mod.default ?? mod;
   } catch {
     return null;
   }
@@ -28,7 +28,7 @@ function renderHero(site) {
 
   hero.append(el("p", "site-eyebrow", text(site, "copy.hero.eyebrow")));
   hero.append(el("h1", "site-hero-title", text(site, "copy.hero.title")));
-  hero.append(el("p", "site-subline", text(site, "copy.hero.subline")));
+  hero.append(el("p", "site-subline", text(site, "copy.hero.sub")));
 
   const stats = heroStats(site);
   const row = el("div", "site-stats");
@@ -51,7 +51,7 @@ function renderCta(site) {
   cta.replaceChildren();
 
   cta.append(el("h2", "site-cta-title", text(site, "copy.cta.title")));
-  cta.append(el("p", "site-subline", text(site, "copy.cta.subline")));
+  cta.append(el("p", "site-subline", text(site, "copy.cta.sub")));
 
   const label = text(site, "copy.cta.label") || text(site, "copy.cta.button");
   const button = el("a", "site-button", label);
