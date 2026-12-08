@@ -14,10 +14,12 @@ export const copy = {
   nav: { estate: "Estate", journey: "One ticket", playbook: "Playbook", proof: "Built this way" },
   hero: {
     eyebrow: "Upsun for systems integrators",
-    title: "Twelve clients. One way to ship.",
+    title: "Hundreds of clients. One way to ship.",
     sub: "Nordbrücke Digital runs every client on Upsun Cloud, across AWS, Google Cloud and Azure. Every pull request gets its own preview environment, and people approve each change before it ships.",
     cta: "Follow a ticket",
-    stats: { clients: "clients", regions: "Upsun Cloud regions", clouds: "clouds", gates: "human gates per change" },
+    stats: { clients: "clients", regions: "regions", clouds: "clouds", gates: "human gates per change" },
+    // Shown instead of the counted figure: the estate below zooms in on twelve of these clients.
+    statValues: { clients: "200+" },
   },
   labels: {
     production: "Production", staging: "Staging", previews: "Preview environments", stack: "Stack",
@@ -30,7 +32,7 @@ export const copy = {
   },
   estate: {
     title: "The estate",
-    sub: "Twelve clients, seven regions, three clouds. One config format, one workflow, one set of review rules.",
+    sub: "Let's zoom in on 12 example clients on different stacks and regions. One config format, one workflow, one set of review rules.",
     legendUpsun: "Upsun Cloud services",
     legendHyperscaler: "Hyperscaler services the app calls",
     illustrative: "Illustrative",

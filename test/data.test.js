@@ -88,3 +88,9 @@ test("journey cast and people: every step names someone who exists", () => {
   assert.ok(castIds.includes(d.reporter) && castIds.includes(d.assignee));
   assert.ok(d.description && d.acceptance.length >= 1 && d.labels.length >= 1);
 });
+
+test("the hero speaks for the whole agency, the estate zooms in on twelve", () => {
+  assert.match(site.copy.hero.title, /^Hundreds of clients/);
+  assert.equal(site.copy.hero.statValues.clients, "200+");
+  assert.ok(site.copy.estate.sub.includes(`${site.clients.length} example clients`));
+});
