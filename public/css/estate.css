@@ -348,3 +348,17 @@
   .estate-tile-in,
   .estate-dot-preview { animation: none; }
 }
+
+/* Fit the whole estate in one 1280x720 screen. */
+.estate { margin-top: calc(var(--nb-space) * -7); }
+.estate-sub { max-width: none; }
+.estate-legend-group {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--nb-space);
+}
+
+@media (max-width: 900px) {
+  .estate { margin-top: 0; }
+}

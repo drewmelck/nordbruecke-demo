@@ -110,3 +110,44 @@
   .proof-pr,
   .proof-pending { grid-column: 3; }
 }
+
+/* Fit every issue in one 1280x720 screen: figures beside the heading, waves in two columns. */
+.proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: calc(var(--nb-space) * 4);
+  row-gap: calc(var(--nb-space) * 2);
+  margin-top: calc(var(--nb-space) * -6);
+}
+.proof-waves,
+.proof-repo { grid-column: 1 / -1; }
+.proof-repo { justify-self: start; }
+.proof-waves {
+  display: block;
+  columns: 2;
+  column-gap: calc(var(--nb-space) * 3);
+}
+.proof-wave {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: calc(var(--nb-space) * 1.5);
+}
+.proof-wave-title {
+  padding: 0 0 4px;
+  font-size: 14px;
+}
+.proof-item {
+  grid-template-columns: 12px 60px minmax(0, 1fr) auto;
+  column-gap: var(--nb-space);
+  padding: 4px var(--nb-space);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.proof-issue { font-size: 13px; }
+
+@media (max-width: 900px) {
+  .proof { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .proof-waves { columns: 1; }
+  .proof-item { grid-template-columns: 12px 60px minmax(0, 1fr); }
+}

@@ -1,6 +1,7 @@
 {
   "repo": "https://github.com/drewmelck/nordbruecke-demo",
   "updated": "2026-12-08",
+  "waves": { "1": "Foundations", "2": "First build", "3": "Polish for the demo" },
   "items": [
     { "issue": "DRE-12", "title": "Scaffold the site: static server, Upsun config, page shell and repo rules", "url": "https://linear.app/drewmelck/issue/DRE-12", "wave": 1, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/1", "merged": true },
     { "issue": "DRE-13", "title": "Add the content data file and its tests", "url": "https://linear.app/drewmelck/issue/DRE-13", "wave": 1, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/2", "merged": true },
@@ -8,6 +9,14 @@
     { "issue": "DRE-15", "title": "Build the ticket journey", "url": "https://linear.app/drewmelck/issue/DRE-15", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/4", "merged": true },
     { "issue": "DRE-16", "title": "Add presenter controls", "url": "https://linear.app/drewmelck/issue/DRE-16", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/7", "merged": true },
     { "issue": "DRE-17", "title": "Build the playbook and proof sections", "url": "https://linear.app/drewmelck/issue/DRE-17", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/5", "merged": true },
-    { "issue": "DRE-18", "title": "Fix: hero and CTA don't load the content file", "url": "https://linear.app/drewmelck/issue/DRE-18", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/3", "merged": true }
+    { "issue": "DRE-18", "title": "Fix: hero and CTA don't load the content file", "url": "https://linear.app/drewmelck/issue/DRE-18", "wave": 2, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/3", "merged": true },
+    { "issue": "DRE-19", "title": "Polish before the demo: real proof data, no all caps, one color per tool", "url": "https://linear.app/drewmelck/issue/DRE-19", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/8", "merged": true },
+    { "issue": "DRE-20", "title": "Add three routes to the ticket journey: Dispatch and Cloud, Cloud only, Dispatch only", "url": "https://linear.app/drewmelck/issue/DRE-20", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/9", "merged": true },
+    { "issue": "DRE-21", "title": "Journey look: highlight the current step, a real ticket card, and who acts at each step", "url": "https://linear.app/drewmelck/issue/DRE-21", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/10", "merged": true },
+    { "issue": "DRE-22", "title": "Journey fixes: role icons, Review as a Dispatch step, everything above the fold", "url": "https://linear.app/drewmelck/issue/DRE-22", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/11", "merged": true },
+    { "issue": "DRE-23", "title": "Hero illustration: Nordbrücke's office with the bridge through the window", "url": "https://linear.app/drewmelck/issue/DRE-23", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/12", "merged": true },
+    { "issue": "DRE-24", "title": "Journey characters: little people and bots, plus the data for what each step shows", "url": "https://linear.app/drewmelck/issue/DRE-24", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/13", "merged": true },
+    { "issue": "DRE-25", "title": "Journey step content: show the plan, log, pull request, review, preview and deploy at each step", "url": "https://linear.app/drewmelck/issue/DRE-25", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/14", "merged": true },
+    { "issue": "DRE-26", "title": "Cloud first: route tabs, start route, hero and gates", "url": "https://linear.app/drewmelck/issue/DRE-26", "wave": 3, "pr": "https://github.com/drewmelck/nordbruecke-demo/pull/15", "merged": true }
   ]
 }
