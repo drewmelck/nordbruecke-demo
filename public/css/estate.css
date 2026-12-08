@@ -1,0 +1,352 @@
+.estate {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nb-space) * 1.5);
+  min-width: 0;
+}
+.estate [hidden] { display: none !important; }
+
+.estate-title {
+  font-size: 36px;
+  margin: 0;
+}
+.estate-sub {
+  margin: 0;
+  max-width: 44em;
+  color: var(--nb-text-muted);
+  font-size: 16px;
+}
+
+/* Filter chips */
+.estate-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nb-space);
+}
+.estate-chip {
+  padding: 4px calc(var(--nb-space) * 1.75);
+  background: var(--nb-surface);
+  color: var(--nb-text);
+  border: 1px solid var(--nb-border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.estate-chip:hover { border-color: var(--nb-accent); }
+.estate-chip[aria-pressed="true"] {
+  background: var(--nb-accent);
+  border-color: var(--nb-accent);
+  color: var(--nb-white);
+}
+.estate-chip:focus-visible,
+.estate-tile:focus-visible,
+.estate-close:focus-visible,
+.estate-follow:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 2px;
+}
+
+/* Lanes */
+.estate-lanes {
+  display: grid;
+  grid-template-columns: repeat(var(--estate-lane-count, 3), minmax(0, 1fr));
+  gap: calc(var(--nb-space) * 1.5);
+  align-items: start;
+}
+.estate-lane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nb-space);
+  min-width: 0;
+  padding: var(--nb-space) var(--nb-space) calc(var(--nb-space) * 1.25);
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-top: 6px solid var(--estate-cloud, var(--nb-accent));
+  border-radius: var(--nb-radius);
+  transition: opacity 0.2s;
+}
+.estate-lane-dim { opacity: 0.35; }
+.estate-lane-name {
+  margin: 0;
+  font-size: 16px;
+}
+
+.estate-region {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.estate-region-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nb-space);
+  font-size: 13px;
+}
+.estate-region-id {
+  font-family: var(--nb-font-code);
+  font-weight: 600;
+}
+.estate-region-label { color: var(--nb-text-muted); }
+
+/* Tiles */
+.estate-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--nb-bg);
+  color: var(--nb-text);
+  border: 1px solid var(--nb-border);
+  border-radius: 8px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.estate-tile:hover { border-color: var(--nb-accent); }
+.estate-tile[aria-expanded="true"] {
+  border-color: var(--nb-accent);
+  background: var(--nb-surface);
+  box-shadow: inset 3px 0 0 var(--nb-accent);
+}
+.estate-tile-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.estate-tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nb-space);
+  min-width: 0;
+}
+.estate-tile-industry {
+  color: var(--nb-text-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Environment dots */
+.estate-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.estate-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--nb-violet-600);
+}
+.estate-dot-production { background: var(--nb-violet-600); }
+.estate-dot-staging { background: transparent; }
+.estate-dot-preview {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  background: var(--nb-violet-300);
+  animation: estate-pulse 1.8s ease-in-out infinite;
+}
+@keyframes estate-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.4); }
+}
+
+/* Fade in, once, staggered */
+.estate-tile-hidden { opacity: 0; }
+.estate-tile-in {
+  animation: estate-fade 0.5s ease-out both;
+  animation-delay: calc(var(--estate-i, 0) * 60ms);
+}
+@keyframes estate-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Pills and tags */
+.estate-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.estate-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.estate-pill-solid {
+  background: var(--nb-accent);
+  border: 1px solid var(--nb-accent);
+  color: var(--nb-white);
+}
+.estate-pill-chip {
+  background: var(--nb-bg);
+  border: 1px solid var(--nb-border);
+  color: var(--nb-text);
+}
+.estate-pill-dashed {
+  background: transparent;
+  border: 1px dashed var(--nb-neutral-500);
+  color: var(--nb-text);
+}
+.estate-tag {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--nb-border);
+  border-radius: 4px;
+  color: var(--nb-text-muted);
+  font-family: var(--nb-font-code);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Legend */
+.estate-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nb-space) calc(var(--nb-space) * 4);
+}
+.estate-legend-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.estate-legend-label {
+  color: var(--nb-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.estate-legend .estate-pill { padding: 0 8px; font-size: 12px; }
+
+/* Detail panel: overlays the right edge, below the sticky header */
+.estate-panel {
+  position: fixed;
+  top: calc(var(--nb-space) * 9);
+  right: calc(var(--nb-space) * 2);
+  z-index: 5;
+  width: 380px;
+  max-width: calc(100vw - var(--nb-space) * 4);
+  max-height: calc(100vh - var(--nb-space) * 11);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nb-space) * 1.5);
+  padding: calc(var(--nb-space) * 2);
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-top: 6px solid var(--nb-accent);
+  border-radius: var(--nb-radius);
+}
+.estate-panel:focus { outline: none; }
+.estate-panel:focus-visible { outline: 2px solid var(--nb-accent); outline-offset: 2px; }
+.estate-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--nb-space);
+}
+.estate-panel-titles { min-width: 0; }
+.estate-panel-title {
+  margin: 0 0 2px;
+  font-size: 22px;
+}
+.estate-panel-industry,
+.estate-panel-where {
+  margin: 0;
+  font-size: 14px;
+  color: var(--nb-text-muted);
+}
+.estate-panel-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.estate-panel-where .estate-region-id { color: var(--nb-text); }
+.estate-close,
+.estate-follow {
+  padding: 6px calc(var(--nb-space) * 1.75);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.estate-close {
+  flex: none;
+  background: var(--nb-surface);
+  color: var(--nb-text);
+  border: 1px solid var(--nb-border);
+}
+.estate-close:hover { border-color: var(--nb-accent); }
+.estate-follow {
+  align-self: flex-start;
+  background: var(--nb-accent);
+  color: var(--nb-white);
+  border: 1px solid var(--nb-accent);
+}
+.estate-panel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.estate-panel-heading {
+  margin: 0;
+  color: var(--nb-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.estate-hyper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.estate-hyper {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--nb-radius);
+  padding: 6px 10px;
+}
+.estate-hyper-top { display: flex; align-items: center; }
+.estate-hyper-name { font-weight: 600; }
+.estate-hyper-use { color: var(--nb-text-muted); font-size: 13px; }
+.estate-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px var(--nb-space);
+  margin: 0;
+}
+.estate-fact {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  background: var(--nb-bg);
+  border-radius: 8px;
+}
+.estate-fact-label { color: var(--nb-text-muted); font-size: 12px; }
+.estate-fact-value {
+  margin: 0;
+  font-family: var(--nb-font-code);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estate-tile-hidden { opacity: 1; }
+  .estate-tile-in,
+  .estate-dot-preview { animation: none; }
+}
