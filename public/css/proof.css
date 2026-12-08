@@ -1,0 +1,112 @@
+.proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--nb-space) * 2);
+  min-width: 0;
+}
+
+.proof-title {
+  font-size: 32px;
+  margin: 0 0 calc(var(--nb-space) / 2);
+}
+.proof-sub {
+  margin: 0;
+  max-width: 40em;
+  color: var(--nb-text-muted);
+  font-size: 16px;
+}
+
+/* Figures */
+.proof-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--nb-space) * 6);
+}
+.proof-figure {
+  display: flex;
+  flex-direction: column;
+}
+.proof-figure-value {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.proof-figure-label {
+  color: var(--nb-text-muted);
+  font-size: 16px;
+}
+
+/* Waves */
+.proof-waves {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nb-space) * 1.5);
+  width: 100%;
+}
+.proof-wave {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: var(--nb-space);
+  align-items: start;
+}
+.proof-wave-title {
+  margin: 0;
+  padding-top: 4px;
+  font-family: var(--nb-font-code);
+  font-size: 16px;
+  color: var(--nb-accent);
+}
+.proof-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.proof-item {
+  display: grid;
+  grid-template-columns: 12px 72px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--nb-space) * 1.5);
+  padding: 6px calc(var(--nb-space) * 1.5);
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-radius: var(--nb-radius);
+  font-size: 15px;
+}
+.proof-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--nb-accent);
+  border-radius: 50%;
+  background: transparent;
+}
+.proof-dot-merged { background: var(--nb-accent); }
+.proof-issue {
+  font-family: var(--nb-font-code);
+  font-weight: 500;
+  font-size: 14px;
+}
+.proof-item-title { min-width: 0; }
+.proof-pr,
+.proof-pending {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.proof-pending { color: var(--nb-text-muted); }
+
+/* Repo link */
+.proof-repo {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .proof-item {
+    grid-template-columns: 12px 72px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .proof-pr,
+  .proof-pending { grid-column: 3; }
+}
