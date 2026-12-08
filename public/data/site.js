@@ -192,7 +192,7 @@ export const journey = {
       detail: "upsun-dispatch/issue-142", gate: null,
     },
     {
-      id: "review", tool: "GitHub", actor: "agent", title: "Review",
+      id: "review", tool: "Upsun Dispatch", actor: "agent", title: "Review",
       body: "Dispatch code review adds inline comments and checks to the pull request. Nordbrücke's tech lead reviews it too.",
       detail: "2 comments · checks passing", gate: "Code review",
     },
@@ -285,13 +285,13 @@ export const journeyRoutes = [
     steps: [
       define, trigger, plan, build, pr, review,
       {
-        id: "test", tool: "Your CI and hosting", actor: "platform", title: "Test in your pipeline",
+        id: "test", tool: "Your pipeline", actor: "platform", title: "Test in your pipeline",
         body: "Nordbrücke's own CI runs the tests. The client sees the change on a shared staging server, if there is one.",
         detail: "Your CI · shared staging", gate: "Client sign-off", illustrative: true,
       },
       merge,
       {
-        id: "deploy", tool: "Your CI and hosting", actor: "platform", title: "Deploy with your pipeline",
+        id: "deploy", tool: "Your pipeline", actor: "platform", title: "Deploy with your pipeline",
         body: "Nordbrücke's pipeline deploys to the client's own AWS, Google Cloud or Azure account.",
         detail: "Your CI · client cloud account", gate: null, illustrative: true,
       },
@@ -299,19 +299,19 @@ export const journeyRoutes = [
   },
 ];
 
-// Who acts at each step. Fictional people; avatars are initials, never photos.
+// Who acts at each step. Fictional people; avatars show a role icon, never a photo.
 export const journeyCast = [
-  { id: "mara", name: "Mara Lindqvist", role: "Project lead", org: "Nordbrücke", kind: "person", initials: "ML" },
-  { id: "jonas", name: "Jonas Becker", role: "Developer", org: "Nordbrücke", kind: "person", initials: "JB" },
-  { id: "elif", name: "Elif Aydın", role: "Tech lead", org: "Nordbrücke", kind: "person", initials: "EA" },
-  { id: "katrin", name: "Katrin Ahlers", role: "Product owner", org: "Hafenlicht Logistik", kind: "person", initials: "KA" },
-  { id: "planner", name: "Dispatch planner", role: "Planning agent", org: "Upsun Dispatch", kind: "agent", initials: "PA" },
-  { id: "coder", name: "Dispatch coder", role: "Coding agent", org: "Upsun Dispatch", kind: "agent", initials: "CA" },
-  { id: "critic", name: "Dispatch critic", role: "Critic", org: "Upsun Dispatch", kind: "agent", initials: "CR" },
-  { id: "reviewer", name: "Dispatch reviewer", role: "Code review agent", org: "Upsun Dispatch", kind: "agent", initials: "RA" },
-  { id: "cloud", name: "Upsun Cloud", role: "Platform", org: "Upsun", kind: "platform", initials: "UC" },
-  { id: "ownagent", name: "Nordbrücke coding agent", role: "Agent", org: "Nordbrücke", kind: "agent", initials: "NA" },
-  { id: "ci", name: "Nordbrücke CI", role: "Pipeline", org: "Nordbrücke", kind: "platform", initials: "CI" },
+  { id: "mara", name: "Mara Lindqvist", role: "Project lead", org: "Nordbrücke", kind: "person", initials: "ML", icon: "clipboard" },
+  { id: "jonas", name: "Jonas Becker", role: "Developer", org: "Nordbrücke", kind: "person", initials: "JB", icon: "code" },
+  { id: "elif", name: "Elif Aydın", role: "Tech lead", org: "Nordbrücke", kind: "person", initials: "EA", icon: "shield" },
+  { id: "katrin", name: "Katrin Ahlers", role: "Product owner", org: "Hafenlicht Logistik", kind: "person", initials: "KA", icon: "target" },
+  { id: "planner", name: "Dispatch planner", role: "Planning agent", org: "Upsun Dispatch", kind: "agent", initials: "PA", icon: "plan" },
+  { id: "coder", name: "Dispatch coder", role: "Coding agent", org: "Upsun Dispatch", kind: "agent", initials: "CA", icon: "terminal" },
+  { id: "critic", name: "Dispatch critic", role: "Critic", org: "Upsun Dispatch", kind: "agent", initials: "CR", icon: "search" },
+  { id: "reviewer", name: "Dispatch reviewer", role: "Code review agent", org: "Upsun Dispatch", kind: "agent", initials: "RA", icon: "comment" },
+  { id: "cloud", name: "Upsun Cloud", role: "Platform", org: "Upsun", kind: "platform", initials: "UC", icon: "cloud" },
+  { id: "ownagent", name: "Nordbrücke coding agent", role: "Agent", org: "Nordbrücke", kind: "agent", initials: "NA", icon: "terminal" },
+  { id: "ci", name: "Nordbrücke CI", role: "Pipeline", org: "Nordbrücke", kind: "platform", initials: "CI", icon: "gear" },
 ];
 
 // For each route, who acts at each step (by step id). The first id is the one doing the work.

@@ -3,6 +3,7 @@ import {
   routeById, routeForKey, isLastStep, sectionInView,
   peopleFor, ticketStatus, toolColor,
 } from "/js/journey-model.js";
+import { iconNode } from "/js/role-icons.js";
 
 const ROTATION = ["orange", "blue", "pink"];
 
@@ -41,7 +42,14 @@ function slug(value) {
 
 function avatar(person, size) {
   const kind = slug(person && person.kind) || "person";
-  const node = el("span", `journey-avatar journey-avatar-${kind}${size ? ` journey-avatar-${size}` : ""}`, person && person.initials);
+  const icon = iconNode(person && person.icon);
+  const node = el("span", `journey-avatar journey-avatar-${kind}${size ? ` journey-avatar-${size}` : ""}`, icon ? null : person && person.initials);
+  // The role icon is our own SVG from role-icons.js, built as DOM nodes.
+  if (icon) {
+    node.append(icon);
+    node.classList.add("journey-avatar-icon");
+  }
+  if (person && person.name) node.title = person.role ? `${person.name}, ${person.role}` : person.name;
   node.setAttribute("aria-hidden", "true");
   return node;
 }
