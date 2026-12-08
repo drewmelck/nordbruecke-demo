@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   clampStep, stepStates, toolBands, formatStepOf,
   routeById, routeForKey, gateCount, isLastStep, sectionInView,
+  peopleFor, ticketStatus, toolColor,
 } from "../public/js/journey-model.js";
 import * as site from "../public/data/site.js";
 
@@ -144,4 +145,42 @@ test("toolBands for the cloud and dispatch routes", () => {
     { tool: "GitHub", from: 7, to: 7 },
     { tool: "Your CI and hosting", from: 8, to: 8 },
   ]);
+});
+
+test("peopleFor returns cast entries in order and skips unknown ids", () => {
+  const cast = site.journeyCast;
+  const names = (list) => list.map((p) => p.id);
+  assert.deepEqual(names(peopleFor(site.journeyWho, "full", "plan", cast)), ["planner", "jonas"]);
+  assert.deepEqual(names(peopleFor(site.journeyWho, "cloud", "build", cast)), ["jonas", "ownagent"]);
+  assert.equal(peopleFor(site.journeyWho, "full", "plan", cast)[0], cast.find((p) => p.id === "planner"));
+  assert.deepEqual(names(peopleFor({ r: { s: ["x", "mara", "nope"] } }, "r", "s", cast)), ["mara"]);
+  assert.deepEqual(peopleFor(site.journeyWho, "nope", "plan", cast), []);
+  assert.deepEqual(peopleFor(site.journeyWho, "full", "nope", cast), []);
+  assert.deepEqual(peopleFor({ r: { s: "mara" } }, "r", "s", cast), []);
+  assert.deepEqual(peopleFor(site.journeyWho, "full", "plan", undefined), []);
+  assert.deepEqual(peopleFor(undefined, "full", "plan", cast), []);
+  assert.deepEqual(peopleFor(null, undefined, undefined, null), []);
+});
+
+test("ticketStatus maps a step to a status, else In progress", () => {
+  const d = site.journeyTicketDetail;
+  assert.equal(ticketStatus(d, "define"), "Todo");
+  assert.equal(ticketStatus(d, "build"), "In progress");
+  assert.equal(ticketStatus(d, "review"), "In review");
+  assert.equal(ticketStatus(d, "merge"), "Done");
+  assert.equal(ticketStatus(d, "nope"), "In progress");
+  assert.equal(ticketStatus(undefined, "define"), "In progress");
+  assert.equal(ticketStatus({}, "define"), "In progress");
+  assert.equal(ticketStatus({ statusByStep: { a: "" } }, "a"), "In progress");
+});
+
+test("toolColor gives one color per tool", () => {
+  assert.equal(toolColor("Linear"), "orange");
+  assert.equal(toolColor("GitHub"), "blue");
+  assert.equal(toolColor("Your team"), "pink");
+  assert.equal(toolColor("Upsun Dispatch"), "violet");
+  assert.equal(toolColor("Upsun Cloud"), "violet");
+  assert.equal(toolColor("Your CI and hosting"), null);
+  assert.equal(toolColor(undefined), null);
+  assert.equal(toolColor(""), null);
 });

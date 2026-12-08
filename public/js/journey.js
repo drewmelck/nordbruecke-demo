@@ -1,9 +1,9 @@
 import {
   clampStep, stepStates, toolBands, formatStepOf,
   routeById, routeForKey, isLastStep, sectionInView,
+  peopleFor, ticketStatus, toolColor,
 } from "/js/journey-model.js";
 
-const VIOLET_TOOLS = new Set(["Upsun Dispatch", "Upsun Cloud"]);
 const ROTATION = ["orange", "blue", "pink"];
 
 // One set of listeners per mounted element, so a second mount() replaces the first.
@@ -28,10 +28,29 @@ function ensureStyles() {
 function bandColors(bands) {
   const byTool = new Map();
   return bands.map((band) => {
-    if (VIOLET_TOOLS.has(band.tool)) return "violet";
+    const fixed = toolColor(band.tool);
+    if (fixed) return fixed;
     if (!byTool.has(band.tool)) byTool.set(band.tool, ROTATION[byTool.size % ROTATION.length]);
     return byTool.get(band.tool);
   });
+}
+
+function slug(value) {
+  return String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function avatar(person, size) {
+  const kind = slug(person && person.kind) || "person";
+  const node = el("span", `journey-avatar journey-avatar-${kind}${size ? ` journey-avatar-${size}` : ""}`, person && person.initials);
+  node.setAttribute("aria-hidden", "true");
+  return node;
+}
+
+// An avatar with a bold name, used for the ticket assignee and overview rows.
+function personChip(person, className) {
+  const row = el("span", className);
+  row.append(avatar(person, "sm"), el("span", "journey-person-name", person.name));
+  return row;
 }
 
 function isTypingTarget(target) {
@@ -63,6 +82,11 @@ export function mount(el_, site) {
   const routeCopy = (site && site.journeyRouteCopy) || {};
   const data = (site && site.journey) || {};
   const ticket = data.ticket || {};
+  const cast = Array.isArray(site && site.journeyCast) ? site.journeyCast : [];
+  const who = (site && site.journeyWho) || null;
+  const detail = (site && site.journeyTicketDetail) || null;
+  const castById = (id) => cast.find((entry) => entry && entry.id === id) || null;
+  const assignee = detail ? castById(detail.assignee) : null;
 
   // Routes: the data's routes with steps, or today's single journey.
   const dataRoutes = Array.isArray(site && site.journeyRoutes)
@@ -98,8 +122,21 @@ export function mount(el_, site) {
   const banner = el("p", "journey-banner");
   side.append(banner);
   const card = el("div", "journey-ticket");
-  card.append(el("span", "journey-ticket-id", ticket.id));
+  const cardTop = el("div", "journey-ticket-top");
+  cardTop.append(el("span", "journey-ticket-id", ticket.id));
+  const statusPill = el("span", "journey-status");
+  if (detail && detail.statusByStep) cardTop.append(statusPill);
+  card.append(cardTop);
   card.append(el("span", "journey-ticket-title", ticket.title));
+  const metaLine = [detail && detail.client, detail && detail.repo].filter(Boolean).join(" · ");
+  if (metaLine) card.append(el("span", "journey-ticket-meta", metaLine));
+  const labelList = detail && Array.isArray(detail.labels) ? detail.labels : [];
+  if (labelList.length > 0) {
+    const labelRow = el("span", "journey-ticket-labels");
+    labelList.forEach((label) => labelRow.append(el("span", "journey-label", label)));
+    card.append(labelRow);
+  }
+  if (assignee) card.append(personChip(assignee, "journey-ticket-assignee"));
   side.append(card);
   head.append(side);
   wrap.append(head);
@@ -143,11 +180,13 @@ export function mount(el_, site) {
   const badge = el("span", "journey-actor");
   const chip = el("span", "journey-chip");
   const illustrativeChip = el("span", "journey-chip journey-chip-illustrative", routeCopy.illustrative);
-  panelHead.append(panelTitle, badge, chip, illustrativeChip);
+  const panelPeople = el("div", "journey-people");
+  panelHead.append(panelTitle, badge, chip, illustrativeChip, panelPeople);
   const panelBody = el("p", "journey-panel-body");
   const panelDetail = el("code", "journey-detail");
+  const overview = el("div", "journey-overview");
   const routeLists = el("div", "journey-route-lists");
-  panel.append(panelHead, panelBody, panelDetail, routeLists);
+  panel.append(panelHead, panelBody, panelDetail, overview, routeLists);
   wrap.append(panel);
 
   // Controls.
@@ -194,6 +233,14 @@ export function mount(el_, site) {
         button.classList.add("journey-station-gated");
         button.append(el("span", "journey-gate-marker", step.gate));
       }
+      const here = peopleFor(who, route.id, step.id, cast);
+      if (here.length > 0) {
+        const row = el("span", "journey-avatars");
+        row.setAttribute("role", "img");
+        row.setAttribute("aria-label", here.map((person) => person.name).join(", "));
+        here.forEach((person) => row.append(avatar(person)));
+        button.append(row);
+      }
       button.addEventListener("click", () => go(index));
       track.append(button);
       return button;
@@ -216,6 +263,65 @@ export function mount(el_, site) {
     buildBands();
     buildTrack();
     render();
+  }
+
+  function renderPeople(list) {
+    panelPeople.replaceChildren();
+    list.forEach((person, index) => {
+      const row = el("div", index === 0 ? "journey-person journey-person-lead" : "journey-person");
+      row.append(avatar(person, "lg"));
+      const info = el("span", "journey-person-info");
+      info.append(el("span", "journey-person-name", person.name));
+      info.append(el("span", "journey-person-role", [person.role, person.org].filter(Boolean).join(" · ")));
+      row.append(info);
+      panelPeople.append(row);
+    });
+    panelPeople.hidden = list.length === 0;
+  }
+
+  // The ticket overview for "Write the ticket". Returns false when there is nothing to show.
+  function renderOverview() {
+    overview.replaceChildren();
+    if (!detail) return false;
+    const copyLabels = detail.labelsCopy || {};
+    const acceptance = Array.isArray(detail.acceptance) ? detail.acceptance : [];
+
+    const left = el("div", "journey-overview-main");
+    if (detail.description) {
+      const block = el("div", "journey-overview-block");
+      if (copyLabels.description) block.append(el("h4", "journey-overview-label", copyLabels.description));
+      block.append(el("p", "journey-overview-text", detail.description));
+      left.append(block);
+    }
+    if (acceptance.length > 0) {
+      const block = el("div", "journey-overview-block");
+      if (copyLabels.acceptance) block.append(el("h4", "journey-overview-label", copyLabels.acceptance));
+      const list = el("ul", "journey-checklist");
+      acceptance.forEach((item) => list.append(el("li", "", item)));
+      block.append(list);
+      left.append(block);
+    }
+
+    const right = el("dl", "journey-overview-facts");
+    const fact = (key, value) => {
+      if (!value) return;
+      const row = el("div", "journey-fact");
+      row.append(el("dt", "journey-fact-label", copyLabels[key] || key));
+      const dd = el("dd", "journey-fact-value");
+      if (typeof value === "string") dd.textContent = value;
+      else dd.append(personChip(value, "journey-fact-person"));
+      row.append(dd);
+      right.append(row);
+    };
+    fact("priority", detail.priority);
+    fact("estimate", detail.estimate);
+    fact("repo", detail.repo);
+    fact("reporter", castById(detail.reporter));
+    fact("assignee", castById(detail.assignee));
+
+    if (left.childElementCount > 0) overview.append(left);
+    if (right.childElementCount > 0) overview.append(right);
+    return overview.childElementCount > 0;
   }
 
   function render() {
@@ -241,8 +347,17 @@ export function mount(el_, site) {
     }
     illustrativeChip.hidden = !(step.illustrative === true && routeCopy.illustrative);
     panelBody.textContent = step.body || "";
+
+    const status = ticketStatus(detail, step.id);
+    statusPill.textContent = status;
+    statusPill.className = `journey-status journey-status-${slug(status)}`;
+
+    renderPeople(peopleFor(who, route.id, step.id, cast));
+    const showOverview = step.id === "define" && renderOverview();
+    overview.hidden = !showOverview;
+    // On "Write the ticket" the overview replaces the detail line, which repeats the card.
     panelDetail.textContent = step.detail || "";
-    panelDetail.hidden = !step.detail;
+    panelDetail.hidden = !step.detail || showOverview;
 
     routeLists.replaceChildren();
     const keeps = Array.isArray(route.keeps) ? route.keeps : [];

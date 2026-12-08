@@ -67,3 +67,24 @@ test("journey routes: three routes, complete steps, right gates and tools", () =
   assert.ok(!tools(routes[1]).has("Upsun Dispatch"), "cloud route must not use Dispatch");
   assert.ok(!tools(routes[2]).has("Upsun Cloud"), "dispatch route must not use Upsun Cloud");
 });
+
+test("journey cast and people: every step names someone who exists", () => {
+  const castIds = ids(site.journeyCast);
+  assert.ok(unique(castIds));
+  for (const c of site.journeyCast) {
+    for (const key of ["id", "name", "role", "org", "kind", "initials"]) assert.ok(c[key], `${c.id}.${key}`);
+    assert.ok(["person", "agent", "platform"].includes(c.kind), c.id);
+  }
+  for (const r of site.journeyRoutes) {
+    const who = site.journeyWho[r.id];
+    assert.ok(who, `${r.id}: no people`);
+    for (const s of r.steps) {
+      assert.ok(Array.isArray(who[s.id]) && who[s.id].length > 0, `${r.id}.${s.id}: nobody`);
+      for (const id of who[s.id]) assert.ok(castIds.includes(id), `${r.id}.${s.id}: unknown ${id}`);
+      assert.ok(site.journeyTicketDetail.statusByStep[s.id], `${s.id}: no ticket status`);
+    }
+  }
+  const d = site.journeyTicketDetail;
+  assert.ok(castIds.includes(d.reporter) && castIds.includes(d.assignee));
+  assert.ok(d.description && d.acceptance.length >= 1 && d.labels.length >= 1);
+});

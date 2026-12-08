@@ -168,7 +168,7 @@ export const journey = {
   steps: [
     {
       id: "define", tool: "Linear", actor: "person", title: "Write the ticket",
-      body: "A Nordbrücke developer writes the issue in Linear: what the filter does, the acceptance criteria and the repo.",
+      body: "Nordbrücke's project lead writes the issue in Linear: what the filter does, the acceptance criteria and the repo.",
       detail: "HAF-142 · Add a delivery-window filter to the shipment tracker", gate: null,
     },
     {
@@ -193,7 +193,7 @@ export const journey = {
     },
     {
       id: "review", tool: "GitHub", actor: "agent", title: "Review",
-      body: "Dispatch code review adds inline comments and checks to the pull request. A Nordbrücke developer reviews it too.",
+      body: "Dispatch code review adds inline comments and checks to the pull request. Nordbrücke's tech lead reviews it too.",
       detail: "2 comments · checks passing", gate: "Code review",
     },
     {
@@ -203,7 +203,7 @@ export const journey = {
     },
     {
       id: "merge", tool: "GitHub", actor: "person", title: "Merge",
-      body: "A Nordbrücke developer merges the pull request.",
+      body: "Nordbrücke's tech lead merges the pull request.",
       detail: "Merged into main", gate: "Merge",
     },
     {
@@ -268,7 +268,7 @@ export const journeyRoutes = [
       },
       {
         id: "review", tool: "GitHub", actor: "person", title: "Review",
-        body: "A second Nordbrücke developer reviews the pull request.",
+        body: "Nordbrücke's tech lead reviews the pull request.",
         detail: "Approved · checks passing", gate: "Code review",
       },
       preview,
@@ -298,3 +298,57 @@ export const journeyRoutes = [
     ],
   },
 ];
+
+// Who acts at each step. Fictional people; avatars are initials, never photos.
+export const journeyCast = [
+  { id: "mara", name: "Mara Lindqvist", role: "Project lead", org: "Nordbrücke", kind: "person", initials: "ML" },
+  { id: "jonas", name: "Jonas Becker", role: "Developer", org: "Nordbrücke", kind: "person", initials: "JB" },
+  { id: "elif", name: "Elif Aydın", role: "Tech lead", org: "Nordbrücke", kind: "person", initials: "EA" },
+  { id: "katrin", name: "Katrin Ahlers", role: "Product owner", org: "Hafenlicht Logistik", kind: "person", initials: "KA" },
+  { id: "planner", name: "Dispatch planner", role: "Planning agent", org: "Upsun Dispatch", kind: "agent", initials: "PA" },
+  { id: "coder", name: "Dispatch coder", role: "Coding agent", org: "Upsun Dispatch", kind: "agent", initials: "CA" },
+  { id: "critic", name: "Dispatch critic", role: "Critic", org: "Upsun Dispatch", kind: "agent", initials: "CR" },
+  { id: "reviewer", name: "Dispatch reviewer", role: "Code review agent", org: "Upsun Dispatch", kind: "agent", initials: "RA" },
+  { id: "cloud", name: "Upsun Cloud", role: "Platform", org: "Upsun", kind: "platform", initials: "UC" },
+  { id: "ownagent", name: "Nordbrücke coding agent", role: "Agent", org: "Nordbrücke", kind: "agent", initials: "NA" },
+  { id: "ci", name: "Nordbrücke CI", role: "Pipeline", org: "Nordbrücke", kind: "platform", initials: "CI" },
+];
+
+// For each route, who acts at each step (by step id). The first id is the one doing the work.
+export const journeyWho = {
+  full: {
+    define: ["mara"], trigger: ["jonas"], plan: ["planner", "jonas"], build: ["coder", "critic"], pr: ["coder"],
+    review: ["reviewer", "elif"], preview: ["cloud", "katrin"], merge: ["elif"], deploy: ["cloud"],
+  },
+  cloud: {
+    define: ["mara"], build: ["jonas", "ownagent"], pr: ["jonas"], review: ["elif"],
+    preview: ["cloud", "katrin"], merge: ["elif"], deploy: ["cloud"],
+  },
+  dispatch: {
+    define: ["mara"], trigger: ["jonas"], plan: ["planner", "jonas"], build: ["coder", "critic"], pr: ["coder"],
+    review: ["reviewer", "elif"], test: ["ci", "katrin"], merge: ["elif"], deploy: ["ci"],
+  },
+};
+
+export const journeyTicketDetail = {
+  client: "Hafenlicht Logistik",
+  project: "Shipment tracker",
+  repo: "hafenlicht/shipment-tracker",
+  labels: ["Feature", "Frontend", "API"],
+  priority: "High",
+  estimate: "3 points",
+  reporter: "mara",
+  assignee: "jonas",
+  description: "Dispatchers need to see which shipments will arrive inside the customer's delivery window, so they can call ahead when a delivery is going to be late.",
+  acceptance: [
+    "The shipment list has a filter: inside the window, at risk, late.",
+    "At risk means the estimated arrival is less than 30 minutes before the window closes.",
+    "The filter is kept in the URL, so a filtered view can be shared.",
+  ],
+  labelsCopy: { description: "Description", acceptance: "Acceptance criteria", priority: "Priority", estimate: "Estimate", repo: "Repo", reporter: "Reporter", assignee: "Assignee" },
+  statusByStep: {
+    define: "Todo", trigger: "In progress", plan: "In progress", build: "In progress",
+    pr: "In review", review: "In review", preview: "In review", test: "In review",
+    merge: "Done", deploy: "Done",
+  },
+};
