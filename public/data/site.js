@@ -1,0 +1,229 @@
+// All copy and figures for the Nordbrücke demo site.
+// Nordbrücke Digital and its clients are fictional. Figures are illustrative.
+// Upsun region ids, clouds and locations were checked against docs.upsun.com/development/regions on 2026-12-08.
+
+export const meta = {
+  siName: "Nordbrücke Digital",
+  siShort: "Nordbrücke",
+  disclaimer: "Nordbrücke Digital and its clients are fictional. Figures are illustrative.",
+  repoUrl: "https://github.com/drewmelck/nordbruecke-demo",
+  regionsCheckedOn: "2026-12-08",
+};
+
+export const copy = {
+  nav: { estate: "Estate", journey: "One ticket", playbook: "Playbook", proof: "Built this way" },
+  hero: {
+    eyebrow: "Upsun for systems integrators",
+    title: "Twelve clients. One way to ship.",
+    sub: "Nordbrücke Digital runs every client on Upsun Cloud, across AWS, Google Cloud and Azure. Every change moves through Upsun Dispatch, with people approving at each gate.",
+    cta: "Follow a ticket",
+    stats: { clients: "clients", regions: "Upsun Cloud regions", clouds: "clouds", gates: "human gates per change" },
+  },
+  labels: {
+    production: "Production", staging: "Staging", previews: "Preview environments", stack: "Stack",
+    openIssues: "Open issues", allClouds: "All clouds", close: "Close",
+    back: "Back", next: "Next", restart: "Restart", stepOf: "Step {n} of {total}", gate: "Human gate",
+    actors: { person: "Person", agent: "Agent", platform: "Platform" },
+    rules: "Nordbrücke rules", repos: "Client repos",
+    proofIssues: "Issues", proofMerged: "Merged pull requests", proofPending: "Pull request pending", viewRepo: "View the repo on GitHub",
+    keys: "Arrows to move · R to reset · F for full screen · H to hide",
+  },
+  estate: {
+    title: "The estate",
+    sub: "Twelve clients, seven regions, three clouds. One config format, one workflow, one set of review rules.",
+    legendUpsun: "Upsun Cloud services",
+    legendHyperscaler: "Hyperscaler services the app calls",
+    illustrative: "Illustrative",
+    followTicket: "Follow a ticket for this client",
+  },
+  journey: {
+    title: "One ticket, start to finish",
+    sub: "Hafenlicht Logistik wants a delivery-window filter. Here is how the change moves from Linear to production.",
+    simulated: "Simulated walkthrough, based on documented Dispatch and Upsun Cloud behavior.",
+  },
+  playbook: {
+    title: "One playbook, every repo",
+    sub: "Nordbrücke writes its rules once. Every agent run in every client repo follows them.",
+  },
+  proof: {
+    title: "Built the same way",
+    sub: "This site came out of the same pipeline. These are its Linear issues and pull requests.",
+  },
+  cta: {
+    title: "Run your estate like this",
+    sub: "Upsun works with systems integrators and agencies that build and run software for their clients. Bring us your estate.",
+    button: "Talk to Upsun partnerships",
+    href: "https://upsun.com/",
+  },
+};
+
+export const clouds = [
+  { id: "aws", name: "AWS" },
+  { id: "gcp", name: "Google Cloud" },
+  { id: "azure", name: "Microsoft Azure" },
+];
+
+export const regions = [
+  { id: "eu", cloud: "aws", label: "Ireland" },
+  { id: "us-2", cloud: "aws", label: "North America (east)" },
+  { id: "de-2", cloud: "gcp", label: "Germany" },
+  { id: "ch-1", cloud: "gcp", label: "Switzerland" },
+  { id: "uk-1", cloud: "gcp", label: "United Kingdom" },
+  { id: "fr-4", cloud: "azure", label: "France" },
+  { id: "us-3", cloud: "azure", label: "North America (west)" },
+];
+
+// hyperscalerServices are illustrative: render with a dashed outline and the "Illustrative" label.
+export const clients = [
+  {
+    id: "alpgrat", name: "Alpgrat Outdoor", industry: "Outdoor retail", region: "ch-1",
+    stack: ["Pimcore (PHP)", "Next.js (Node.js)"], upsunServices: ["MariaDB", "Redis", "OpenSearch"],
+    hyperscalerServices: [{ cloud: "gcp", name: "Vertex AI", use: "Product copy drafts" }],
+    environments: { production: 1, staging: 1, previews: 3 }, openIssues: 6,
+  },
+  {
+    id: "hafenlicht", name: "Hafenlicht Logistik", industry: "Logistics", region: "de-2",
+    stack: ["Symfony (PHP)", "Python workers"], upsunServices: ["PostgreSQL", "RabbitMQ"],
+    hyperscalerServices: [{ cloud: "gcp", name: "BigQuery", use: "Shipment analytics" }],
+    environments: { production: 1, staging: 1, previews: 4 }, openIssues: 9,
+  },
+  {
+    id: "rheinkant", name: "Rheinkant Maschinenbau", industry: "Manufacturing", region: "de-2",
+    stack: ["Pimcore (PHP)"], upsunServices: ["MariaDB", "Redis"],
+    hyperscalerServices: [
+      { cloud: "gcp", name: "BigQuery", use: "Parts catalog analytics" },
+      { cloud: "gcp", name: "Cloud Storage", use: "CAD file archive" },
+    ],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 4,
+  },
+  {
+    id: "ostseeblick", name: "Ostseeblick Hotels", industry: "Hospitality", region: "de-2",
+    stack: ["Drupal (PHP)"], upsunServices: ["MariaDB", "Redis", "Varnish"],
+    hyperscalerServices: [{ cloud: "gcp", name: "Vertex AI", use: "Guest review translation" }],
+    environments: { production: 1, staging: 1, previews: 1 }, openIssues: 3,
+  },
+  {
+    id: "thamesgate", name: "Thamesgate Publishing", industry: "Publishing", region: "uk-1",
+    stack: ["Next.js (Node.js)", "Strapi (Node.js)"], upsunServices: ["PostgreSQL"],
+    hyperscalerServices: [{ cloud: "gcp", name: "Cloud Storage", use: "Media archive" }],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 5,
+  },
+  {
+    id: "fjellvind", name: "Fjellvind Energi", industry: "Energy", region: "eu",
+    stack: ["Django (Python)"], upsunServices: ["PostgreSQL", "Redis"],
+    hyperscalerServices: [
+      { cloud: "aws", name: "Amazon S3", use: "Meter data exports" },
+      { cloud: "aws", name: "Amazon Bedrock", use: "Support assistant" },
+    ],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 8,
+  },
+  {
+    id: "nordkap", name: "Nordkap Ferries", industry: "Travel", region: "eu",
+    stack: ["Laravel (PHP)"], upsunServices: ["MariaDB", "Redis"],
+    hyperscalerServices: [{ cloud: "aws", name: "Amazon SES", use: "Booking emails" }],
+    environments: { production: 1, staging: 1, previews: 3 }, openIssues: 5,
+  },
+  {
+    id: "sjostrand", name: "Sjöstrand Möbler", industry: "Furniture retail", region: "eu",
+    stack: ["Symfony (PHP)", "Next.js (Node.js)"], upsunServices: ["MariaDB", "OpenSearch"],
+    hyperscalerServices: [{ cloud: "aws", name: "Amazon S3", use: "Product images" }],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 6,
+  },
+  {
+    id: "harborpine", name: "Harbor Pine Supply", industry: "Home goods", region: "us-2",
+    stack: ["Next.js (Node.js)"], upsunServices: ["PostgreSQL"],
+    hyperscalerServices: [{ cloud: "aws", name: "Amazon Bedrock", use: "Search suggestions" }],
+    environments: { production: 1, staging: 1, previews: 1 }, openIssues: 2,
+  },
+  {
+    id: "kronvall", name: "Kronvall Försäkring", industry: "Insurance", region: "fr-4",
+    stack: ["Spring Boot (Java)"], upsunServices: ["PostgreSQL"],
+    hyperscalerServices: [
+      { cloud: "azure", name: "Microsoft Entra ID", use: "Staff sign-in" },
+      { cloud: "azure", name: "Azure OpenAI", use: "Claims triage drafts" },
+    ],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 5,
+  },
+  {
+    id: "vauclair", name: "Atelier Vauclair", industry: "Fashion", region: "fr-4",
+    stack: ["Remix (Node.js)"], upsunServices: ["PostgreSQL", "Redis"],
+    hyperscalerServices: [
+      { cloud: "azure", name: "Azure OpenAI", use: "Size guide assistant" },
+      { cloud: "azure", name: "Azure Blob Storage", use: "Lookbook media" },
+    ],
+    environments: { production: 1, staging: 1, previews: 2 }, openIssues: 4,
+  },
+  {
+    id: "lakeshore", name: "Lakeshore Outfitters", industry: "Outdoor retail", region: "us-3",
+    stack: ["Pimcore (PHP)", "Next.js (Node.js)"], upsunServices: ["MariaDB", "Redis"],
+    hyperscalerServices: [{ cloud: "azure", name: "Azure OpenAI", use: "Product questions" }],
+    environments: { production: 1, staging: 1, previews: 1 }, openIssues: 3,
+  },
+];
+
+// actor: "person" | "agent" | "platform". gate: label of the human gate at this step, or null.
+export const journey = {
+  clientId: "hafenlicht",
+  ticket: { id: "HAF-142", title: "Add a delivery-window filter to the shipment tracker" },
+  steps: [
+    {
+      id: "define", tool: "Linear", actor: "person", title: "Write the ticket",
+      body: "A Nordbrücke developer writes the issue in Linear: what the filter does, the acceptance criteria and the repo.",
+      detail: "HAF-142 · Add a delivery-window filter to the shipment tracker", gate: null,
+    },
+    {
+      id: "trigger", tool: "Linear", actor: "person", title: "Hand it to Dispatch",
+      body: "The developer delegates the issue to Upsun Dispatch in Linear, and a run starts. On GitHub, a comment with the trigger does the same.",
+      detail: "Delegate · Upsun Dispatch", gate: null,
+    },
+    {
+      id: "plan", tool: "Upsun Dispatch", actor: "agent", title: "Plan",
+      body: "Dispatch posts a plan on the issue: summary, files affected, complexity, assumptions and risks. The team reads it before any code exists.",
+      detail: "Complexity: simple · Files: 3 · Risks: 1", gate: "Plan review",
+    },
+    {
+      id: "build", tool: "Upsun Dispatch", actor: "agent", title: "Build and self-check",
+      body: "Dispatch codes from a fresh clone of the repo. A critic step checks the change and blocks the pull request if it finds a fatal problem.",
+      detail: "Critic: no fatal findings", gate: null,
+    },
+    {
+      id: "pr", tool: "GitHub", actor: "agent", title: "Open the pull request",
+      body: "Dispatch pushes a branch, opens a pull request and links it back to HAF-142 in Linear.",
+      detail: "upsun-dispatch/issue-142", gate: null,
+    },
+    {
+      id: "review", tool: "GitHub", actor: "agent", title: "Review",
+      body: "Dispatch code review adds inline comments and checks to the pull request. A Nordbrücke developer reviews it too.",
+      detail: "2 comments · checks passing", gate: "Code review",
+    },
+    {
+      id: "preview", tool: "Upsun Cloud", actor: "platform", title: "Preview environment",
+      body: "Upsun Cloud builds an environment for the pull request, with data cloned from production, on Google Cloud in de-2. The client tests it on a real URL.",
+      detail: "pr-142 · de-2 · Google Cloud", gate: "Client sign-off",
+    },
+    {
+      id: "merge", tool: "GitHub", actor: "person", title: "Merge",
+      body: "A Nordbrücke developer merges the pull request.",
+      detail: "Merged into main", gate: "Merge",
+    },
+    {
+      id: "deploy", tool: "Upsun Cloud", actor: "platform", title: "Deploy to production",
+      body: "The merge deploys to production in de-2. HAF-142 in Linear links to the pull request that shipped it.",
+      detail: "main · production · de-2", gate: null,
+    },
+  ],
+};
+
+export const playbook = {
+  sources: [
+    { id: "agents-md", title: "AGENTS.md in each repo", body: "Stack, test commands and the files agents must not touch, written per client." },
+    { id: "org-instructions", title: "Dispatch organization instructions", body: "Nordbrücke's shared rules for every agent run, up to 8,000 bytes." },
+    { id: "run-history", title: "Run history", body: "Every Dispatch run is recorded in the console and visible to the whole organization." },
+  ],
+  rules: [
+    "Every change starts as a Linear issue.",
+    "No merge without a tested preview environment.",
+    "Payment and sign-in code needs a named reviewer.",
+    "Client data stays in the client's region.",
+  ],
+};
