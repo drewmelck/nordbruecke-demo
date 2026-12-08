@@ -1,0 +1,56 @@
+/* Upsun brand tokens. The only colors and fonts allowed in this repo. */
+:root {
+  --nb-neutral-1000: #0C0F10;
+  --nb-neutral-800: #252D31;
+  --nb-neutral-500: #646F75;
+  --nb-neutral-400: #8B9397;
+  --nb-neutral-200: #D8DBDC;
+  --nb-neutral-100: #ECEDEE;
+  --nb-white: #FFFFFF;
+  --nb-violet-600: #6046FF;
+  --nb-violet-300: #BFB5FF;
+  --nb-lime-600: #D5F800;
+  --nb-orange-600: #FF4A11;
+  --nb-blue-600: #00D0EC;
+  --nb-pink-600: #E81CEC;
+
+  --nb-bg: var(--nb-neutral-100);
+  --nb-surface: var(--nb-white);
+  --nb-text: var(--nb-neutral-1000);
+  --nb-text-muted: var(--nb-neutral-500);
+  --nb-border: var(--nb-neutral-200);
+  --nb-accent: var(--nb-violet-600);
+  --nb-emphasis-bg: var(--nb-lime-600);
+  --nb-emphasis-text: var(--nb-neutral-1000);
+
+  /* Cloud colors for shapes, in rotation */
+  --nb-cloud-aws: var(--nb-orange-600);
+  --nb-cloud-gcp: var(--nb-blue-600);
+  --nb-cloud-azure: var(--nb-pink-600);
+
+  --nb-font-text: "Instrument Sans", Arial, sans-serif;
+  --nb-font-code: "Space Grotesk", Arial, sans-serif;
+
+  --nb-radius: 12px;
+  --nb-space: 8px;
+  --nb-max: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--nb-bg);
+  color: var(--nb-text);
+  font-family: var(--nb-font-text);
+  font-size: 18px;
+  line-height: 1.4;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.15; margin: 0 0 calc(var(--nb-space) * 2); }
+a { color: var(--nb-accent); }
+code, .nb-code { font-family: var(--nb-font-code); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

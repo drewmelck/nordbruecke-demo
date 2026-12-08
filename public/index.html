@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nordbrücke Digital on Upsun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="#hero" data-text="meta.siName"></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#estate" data-text="copy.nav.estate"></a>
+      <a href="#journey" data-text="copy.nav.journey"></a>
+      <a href="#playbook" data-text="copy.nav.playbook"></a>
+      <a href="#proof" data-text="copy.nav.proof"></a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="site-section site-hero" data-deck></section>
+    <section id="estate" class="site-section" data-deck><div data-mount="estate"></div></section>
+    <section id="journey" class="site-section" data-deck><div data-mount="journey"></div></section>
+    <section id="playbook" class="site-section" data-deck><div data-mount="playbook"></div></section>
+    <section id="proof" class="site-section" data-deck><div data-mount="proof"></div></section>
+    <section id="cta" class="site-section site-cta" data-deck></section>
+  </main>
+
+  <footer class="site-footer"><p data-text="meta.disclaimer"></p></footer>
+
+  <div data-mount="deck"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
