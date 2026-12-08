@@ -1,4 +1,4 @@
-import { summarizeProof, groupByWave } from "/js/playbook-model.js";
+import { summarizeProof, groupByWave, prLabel } from "/js/playbook-model.js";
 
 // One render per mounted element, so a second mount() replaces the first.
 const tokens = new WeakMap();
@@ -53,7 +53,7 @@ function row(item, pendingLabel) {
   li.append(dot);
   li.append(link("proof-issue", item.url, item.issue));
   li.append(el("span", "proof-item-title", item.title));
-  if (item.pr) li.append(link("proof-pr", item.pr, item.pr.replace(/^https?:\/\/(www\.)?/, "")));
+  if (item.pr) li.append(link("proof-pr", item.pr, prLabel(item.pr)));
   else li.append(el("span", "proof-pending", pendingLabel));
   return li;
 }
@@ -96,7 +96,8 @@ export async function mount(el_, site) {
   const waves = el("div", "proof-waves");
   for (const group of groupByWave(proof.items)) {
     const section = el("div", "proof-wave");
-    section.append(el("h3", "proof-wave-title", group.wave));
+    const waveName = proof.waves && proof.waves[group.wave];
+    section.append(el("h3", "proof-wave-title", waveName || group.wave));
     const list = el("ul", "proof-list");
     for (const item of group.items) list.append(row(item, labels.proofPending));
     section.append(list);

@@ -45,3 +45,10 @@ export function groupByWave(items) {
     .sort((a, b) => a[0] - b[0])
     .map(([wave, grouped]) => ({ wave, items: grouped }));
 }
+
+// "#13" for a GitHub pull request link, else the link without its scheme.
+export function prLabel(url) {
+  const value = String(url ?? "");
+  const match = value.match(/\/pull\/(\d+)\/?$/);
+  return match ? `#${match[1]}` : value.replace(/^https?:\/\/(www\.)?/, "");
+}
