@@ -4,6 +4,7 @@ import {
   peopleFor, ticketStatus, toolColor,
 } from "/js/journey-model.js";
 import { iconNode } from "/js/role-icons.js";
+import { figureNode } from "/js/figures.js";
 
 const ROTATION = ["orange", "blue", "pink"];
 
@@ -42,10 +43,14 @@ function slug(value) {
 
 function avatar(person, size) {
   const kind = slug(person && person.kind) || "person";
-  const icon = iconNode(person && person.icon);
-  const node = el("span", `journey-avatar journey-avatar-${kind}${size ? ` journey-avatar-${size}` : ""}`, icon ? null : person && person.initials);
-  // The role icon is our own SVG from role-icons.js, built as DOM nodes.
-  if (icon) {
+  // A little character first, then the role icon, then initials. All built as DOM nodes.
+  const figure = figureNode(person);
+  const icon = figure ? null : iconNode(person && person.icon);
+  const node = el("span", `journey-avatar journey-avatar-${kind}${size ? ` journey-avatar-${size}` : ""}`, figure || icon ? null : person && person.initials);
+  if (figure) {
+    node.append(figure);
+    node.classList.add("journey-avatar-figure");
+  } else if (icon) {
     node.append(icon);
     node.classList.add("journey-avatar-icon");
   }
