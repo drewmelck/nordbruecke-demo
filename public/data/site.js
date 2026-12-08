@@ -227,3 +227,74 @@ export const playbook = {
     "Client data stays in the client's region.",
   ],
 };
+
+// Three routes through the same ticket. The full route reuses journey.steps.
+// Steps marked illustrative stand in for tools Nordbrücke would bring itself.
+const [define, trigger, plan, build, pr, review, preview, merge, deploy] = journey.steps;
+
+export const journeyRouteCopy = {
+  label: "Route",
+  illustrative: "Illustrative",
+  keeps: "This route keeps",
+  givesUp: "This route gives up",
+};
+
+export const journeyRoutes = [
+  {
+    id: "full", label: "Dispatch and Cloud", status: "real",
+    summary: "Agents do the work, people approve at each gate, and Upsun Cloud runs every pull request and every client.",
+    banner: "Simulated walkthrough, based on documented Dispatch and Upsun Cloud behavior.",
+    keeps: ["Governed agent runs with a plan and a critic check", "A preview environment per pull request, with cloned data", "One config format on every cloud"],
+    givesUp: [],
+    steps: journey.steps,
+  },
+  {
+    id: "cloud", label: "Cloud only", status: "real",
+    summary: "Nordbrücke keeps its own developers and coding agents. Upsun Cloud gives every pull request its own environment.",
+    banner: "Set up in three steps: create a project in the client's region, add .upsun/config.yaml, connect GitHub. Pull request environments are on by default.",
+    keeps: ["Your own developers, agents and review rules", "A preview environment per pull request, with cloned data", "One config format on every cloud"],
+    givesUp: ["Dispatch's plan, critic check and code review on every change"],
+    steps: [
+      define,
+      {
+        id: "build", tool: "Your team", actor: "person", title: "Build the change",
+        body: "A Nordbrücke developer, or Nordbrücke's own coding agent, writes the change on a branch.",
+        detail: "feature/haf-142-delivery-window", gate: null,
+      },
+      {
+        id: "pr", tool: "GitHub", actor: "person", title: "Open the pull request",
+        body: "The developer opens a pull request and links it to HAF-142 in Linear.",
+        detail: "Pull request for HAF-142", gate: null,
+      },
+      {
+        id: "review", tool: "GitHub", actor: "person", title: "Review",
+        body: "A second Nordbrücke developer reviews the pull request.",
+        detail: "Approved · checks passing", gate: "Code review",
+      },
+      preview,
+      merge,
+      deploy,
+    ],
+  },
+  {
+    id: "dispatch", label: "Dispatch only", status: "illustrative",
+    summary: "Dispatch plans, builds and reviews. Nordbrücke's own pipeline tests and deploys to the client's cloud account.",
+    banner: "Illustrative: Nordbrücke's own CI and hosting stand in for Upsun Cloud. The Dispatch steps are real.",
+    keeps: ["Governed agent runs with a plan and a critic check", "Dispatch code review on every pull request"],
+    givesUp: ["A preview environment per pull request, unless your pipeline builds one", "One config format across clients and clouds"],
+    steps: [
+      define, trigger, plan, build, pr, review,
+      {
+        id: "test", tool: "Your CI and hosting", actor: "platform", title: "Test in your pipeline",
+        body: "Nordbrücke's own CI runs the tests. The client sees the change on a shared staging server, if there is one.",
+        detail: "Your CI · shared staging", gate: "Client sign-off", illustrative: true,
+      },
+      merge,
+      {
+        id: "deploy", tool: "Your CI and hosting", actor: "platform", title: "Deploy with your pipeline",
+        body: "Nordbrücke's pipeline deploys to the client's own AWS, Google Cloud or Azure account.",
+        detail: "Your CI · client cloud account", gate: null, illustrative: true,
+      },
+    ],
+  },
+];
