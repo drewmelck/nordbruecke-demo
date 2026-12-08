@@ -1,0 +1,49 @@
+.deck-hud {
+  position: fixed;
+  right: calc(var(--nb-space) * 2);
+  bottom: calc(var(--nb-space) * 2);
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  max-width: 22rem;
+  padding: var(--nb-space) calc(var(--nb-space) * 1.5);
+  border-radius: var(--nb-radius);
+  background: var(--nb-neutral-1000);
+  color: var(--nb-neutral-100);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.deck-hud-hidden {
+  opacity: 0;
+}
+
+.deck-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nb-space);
+}
+
+.deck-counter {
+  font-family: var(--nb-font-code);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.deck-label {
+  font-family: var(--nb-font-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.deck-keys {
+  margin: 0;
+  font-family: var(--nb-font-text);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-hud { transition: none; }
+}
