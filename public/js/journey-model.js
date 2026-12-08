@@ -100,3 +100,10 @@ export function toolColor(tool) {
     default: return null;
   }
 }
+
+// The route named in the page address, for example "?route=dispatch", or undefined.
+export function routeFromSearch(search) {
+  if (typeof search !== "string" || search === "") return undefined;
+  const id = new URLSearchParams(search).get("route");
+  return id || undefined;
+}

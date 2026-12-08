@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   clampStep, stepStates, toolBands, formatStepOf,
-  routeById, routeForKey, gateCount, isLastStep, sectionInView,
+  routeById, routeFromSearch, routeForKey, gateCount, isLastStep, sectionInView,
   peopleFor, ticketStatus, toolColor,
 } from "../public/js/journey-model.js";
 import * as site from "../public/data/site.js";
@@ -64,15 +64,17 @@ test("formatStepOf replaces placeholders", () => {
   assert.equal(formatStepOf(site.copy.labels.stepOf, 1, site.journey.steps.length), "Step 1 of 9");
 });
 
-test("the journey has nine steps and four gates", () => {
+test("the journey has nine steps and three gates, none on the plan", () => {
   assert.equal(site.journey.steps.length, 9);
-  assert.equal(site.journey.steps.filter((s) => s.gate).length, 4);
+  assert.equal(site.journey.steps.filter((s) => s.gate).length, 3);
+  assert.equal(site.journey.steps.find((s) => s.id === "plan").gate, null);
 });
 
 test("routeById returns the match, else the first route, else null", () => {
   const routes = site.journeyRoutes;
-  assert.equal(routeById(routes, "cloud"), routes[1]);
-  assert.equal(routeById(routes, "dispatch"), routes[2]);
+  assert.equal(routeById(routes, "cloud"), routes[0]);
+  assert.equal(routeById(routes, "dispatch"), routes[1]);
+  assert.equal(routeById(routes, "full"), routes[2]);
   assert.equal(routeById(routes, "nope"), routes[0]);
   assert.equal(routeById(routes, undefined), routes[0]);
   assert.equal(routeById([], "full"), null);
@@ -98,7 +100,7 @@ test("routeForKey maps 1 to 9 onto the routes", () => {
 });
 
 test("gateCount counts steps with a gate", () => {
-  assert.deepEqual(site.journeyRoutes.map((r) => gateCount(r.steps)), [4, 3, 4]);
+  assert.deepEqual(site.journeyRoutes.map((r) => gateCount(r.steps)), [3, 3, 3]);
   assert.equal(gateCount([]), 0);
   assert.equal(gateCount(undefined), 0);
   assert.equal(gateCount([{ gate: null }, { gate: "Merge" }, {}]), 1);
@@ -129,7 +131,7 @@ test("sectionInView: top in the top half, or covering half the viewport", () => 
 });
 
 test("toolBands for the cloud and dispatch routes", () => {
-  const [, cloud, dispatch] = site.journeyRoutes;
+  const [cloud, dispatch] = site.journeyRoutes;
   assert.deepEqual(toolBands(cloud.steps), [
     { tool: "Linear", from: 0, to: 0 },
     { tool: "Your team", from: 1, to: 1 },
@@ -185,4 +187,18 @@ test("toolColor gives one color per tool", () => {
   assert.equal(toolColor("Your pipeline"), null);
   assert.equal(toolColor(undefined), null);
   assert.equal(toolColor(""), null);
+});
+
+test("routes open in tab order, Cloud only first", () => {
+  assert.deepEqual(site.journeyRoutes.map((r) => r.label), ["Cloud only", "Dispatch only", "Dispatch and Cloud"]);
+  assert.equal(routeById(site.journeyRoutes, routeFromSearch("")).id, "cloud");
+});
+
+test("routeFromSearch reads ?route= from the page address", () => {
+  assert.equal(routeFromSearch("?route=dispatch"), "dispatch");
+  assert.equal(routeFromSearch("?x=1&route=full"), "full");
+  assert.equal(routeFromSearch("?route="), undefined);
+  assert.equal(routeFromSearch(""), undefined);
+  assert.equal(routeFromSearch(undefined), undefined);
+  assert.equal(routeById(site.journeyRoutes, routeFromSearch("?route=nope")).id, "cloud");
 });
