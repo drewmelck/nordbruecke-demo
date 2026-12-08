@@ -30,7 +30,7 @@ test("headline figures match the data", () => {
   assert.equal(site.clients.length, 12);
   assert.equal(site.regions.length, 7);
   assert.equal(site.clouds.length, 3);
-  assert.equal(site.journey.steps.filter((s) => s.gate).length, 4);
+  assert.equal(site.journey.steps.filter((s) => s.gate).length, 3);
 });
 
 test("journey client exists and every step is complete", () => {
@@ -49,10 +49,10 @@ test("copy follows the brand rules: no em or en dashes", () => {
 
 test("journey routes: three routes, complete steps, right gates and tools", () => {
   const routes = site.journeyRoutes;
-  assert.deepEqual(routes.map((r) => r.id), ["full", "cloud", "dispatch"]);
-  assert.equal(routes[0].steps, site.journey.steps);
+  assert.deepEqual(routes.map((r) => r.id), ["cloud", "dispatch", "full"]);
+  assert.equal(routes[2].steps, site.journey.steps);
   const gates = (r) => r.steps.filter((s) => s.gate).length;
-  assert.deepEqual(routes.map(gates), [4, 3, 4]);
+  assert.deepEqual(routes.map(gates), [3, 3, 3]);
   for (const r of routes) {
     assert.ok(r.label && r.summary && r.banner, r.id);
     assert.ok(["real", "illustrative"].includes(r.status), r.id);
@@ -64,8 +64,8 @@ test("journey routes: three routes, complete steps, right gates and tools", () =
     assert.equal(illustrative, r.status === "illustrative", `${r.id}: illustrative steps must match the route status`);
   }
   const tools = (r) => new Set(r.steps.map((s) => s.tool));
-  assert.ok(!tools(routes[1]).has("Upsun Dispatch"), "cloud route must not use Dispatch");
-  assert.ok(!tools(routes[2]).has("Upsun Cloud"), "dispatch route must not use Upsun Cloud");
+  assert.ok(!tools(routes[0]).has("Upsun Dispatch"), "cloud route must not use Dispatch");
+  assert.ok(!tools(routes[1]).has("Upsun Cloud"), "dispatch route must not use Upsun Cloud");
 });
 
 test("journey cast and people: every step names someone who exists", () => {

@@ -1,6 +1,6 @@
 import {
   clampStep, stepStates, toolBands, formatStepOf,
-  routeById, routeForKey, isLastStep, sectionInView,
+  routeById, routeFromSearch, routeForKey, isLastStep, sectionInView,
   peopleFor, ticketStatus, toolColor,
 } from "/js/journey-model.js";
 import { iconNode } from "/js/role-icons.js";
@@ -118,7 +118,9 @@ export function mount(el_, site) {
 
   ensureStyles();
 
-  let route = routeById(routes, "full");
+  // The first route opens, unless the address names one: ?route=cloud, dispatch or full.
+  const startId = routeFromSearch(globalThis.location ? globalThis.location.search : "");
+  let route = routeById(routes, startId);
   let steps = route.steps;
   let total = steps.length;
   let stations = [];
@@ -418,7 +420,7 @@ export function mount(el_, site) {
     render();
     event.preventDefault();
   };
-  const onReset = () => selectRoute(routeById(routes, "full"));
+  const onReset = () => selectRoute(routeById(routes, startId));
   // Keys 1 to 3 pick a route, only while this section is on screen.
   const onKey = (event) => {
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;

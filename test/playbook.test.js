@@ -10,12 +10,11 @@ const seed = JSON.parse(
 
 test("gateLabels returns the non-null gates in order", () => {
   assert.deepEqual(gateLabels(site.journey.steps), [
-    "Plan review",
     "Code review",
     "Client sign-off",
     "Merge",
   ]);
-  assert.equal(gateLabels(site.journey.steps).length, 4);
+  assert.equal(gateLabels(site.journey.steps).length, 3);
 });
 
 test("gateLabels tolerates empty and non-array input", () => {

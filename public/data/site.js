@@ -15,7 +15,7 @@ export const copy = {
   hero: {
     eyebrow: "Upsun for systems integrators",
     title: "Twelve clients. One way to ship.",
-    sub: "Nordbrücke Digital runs every client on Upsun Cloud, across AWS, Google Cloud and Azure. Every change moves through Upsun Dispatch, with people approving at each gate.",
+    sub: "Nordbrücke Digital runs every client on Upsun Cloud, across AWS, Google Cloud and Azure. Every pull request gets its own preview environment, and people approve each change before it ships.",
     cta: "Follow a ticket",
     stats: { clients: "clients", regions: "Upsun Cloud regions", clouds: "clouds", gates: "human gates per change" },
   },
@@ -178,8 +178,8 @@ export const journey = {
     },
     {
       id: "plan", tool: "Upsun Dispatch", actor: "agent", title: "Plan",
-      body: "Dispatch posts a plan on the issue: summary, files affected, complexity, assumptions and risks. The team reads it before any code exists.",
-      detail: "Complexity: simple · Files: 3 · Risks: 1", gate: "Plan review",
+      body: "Dispatch posts a plan on the issue: summary, files affected, complexity, assumptions and risks. The team can read it while Dispatch writes the code.",
+      detail: "Complexity: simple · Files: 3 · Risks: 1", gate: null,
     },
     {
       id: "build", tool: "Upsun Dispatch", actor: "agent", title: "Build and self-check",
@@ -240,14 +240,7 @@ export const journeyRouteCopy = {
 };
 
 export const journeyRoutes = [
-  {
-    id: "full", label: "Dispatch and Cloud", status: "real",
-    summary: "Agents do the work, people approve at each gate, and Upsun Cloud runs every pull request and every client.",
-    banner: "Simulated walkthrough, based on documented Dispatch and Upsun Cloud behavior.",
-    keeps: ["Governed agent runs with a plan and a critic check", "A preview environment per pull request, with cloned data", "One config format on every cloud"],
-    givesUp: [],
-    steps: journey.steps,
-  },
+  // Order of the tabs: Cloud only opens first.
   {
     id: "cloud", label: "Cloud only", status: "real",
     summary: "Nordbrücke keeps its own developers and coding agents. Upsun Cloud gives every pull request its own environment.",
@@ -296,6 +289,14 @@ export const journeyRoutes = [
         detail: "Your CI · client cloud account", gate: null, illustrative: true,
       },
     ],
+  },
+  {
+    id: "full", label: "Dispatch and Cloud", status: "real",
+    summary: "Agents do the work, people approve at each gate, and Upsun Cloud runs every pull request and every client.",
+    banner: "Simulated walkthrough, based on documented Dispatch and Upsun Cloud behavior.",
+    keeps: ["Governed agent runs with a plan and a critic check", "A preview environment per pull request, with cloned data", "One config format on every cloud"],
+    givesUp: [],
+    steps: journey.steps,
   },
 ];
 
