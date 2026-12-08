@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampStep, stepStates, toolBands, formatStepOf } from "../public/js/journey-model.js";
+import {
+  clampStep, stepStates, toolBands, formatStepOf,
+  routeById, routeForKey, gateCount, isLastStep, sectionInView,
+} from "../public/js/journey-model.js";
 import * as site from "../public/data/site.js";
 
 test("clampStep keeps the index in range", () => {
@@ -62,4 +65,83 @@ test("formatStepOf replaces placeholders", () => {
 test("the journey has nine steps and four gates", () => {
   assert.equal(site.journey.steps.length, 9);
   assert.equal(site.journey.steps.filter((s) => s.gate).length, 4);
+});
+
+test("routeById returns the match, else the first route, else null", () => {
+  const routes = site.journeyRoutes;
+  assert.equal(routeById(routes, "cloud"), routes[1]);
+  assert.equal(routeById(routes, "dispatch"), routes[2]);
+  assert.equal(routeById(routes, "nope"), routes[0]);
+  assert.equal(routeById(routes, undefined), routes[0]);
+  assert.equal(routeById([], "full"), null);
+  assert.equal(routeById(undefined, "full"), null);
+  assert.equal(routeById("full", "full"), null);
+});
+
+test("routeForKey maps 1 to 9 onto the routes", () => {
+  const routes = site.journeyRoutes;
+  assert.equal(routeForKey(routes, "1"), routes[0]);
+  assert.equal(routeForKey(routes, "2"), routes[1]);
+  assert.equal(routeForKey(routes, "3"), routes[2]);
+  assert.equal(routeForKey(routes, "4"), null);
+  assert.equal(routeForKey(routes, "9"), null);
+  assert.equal(routeForKey(routes, "0"), null);
+  assert.equal(routeForKey(routes, "10"), null);
+  assert.equal(routeForKey(routes, "a"), null);
+  assert.equal(routeForKey(routes, ""), null);
+  assert.equal(routeForKey(routes, 1), null);
+  assert.equal(routeForKey(routes, undefined), null);
+  assert.equal(routeForKey(routes.slice(0, 2), "3"), null);
+  assert.equal(routeForKey(undefined, "1"), null);
+});
+
+test("gateCount counts steps with a gate", () => {
+  assert.deepEqual(site.journeyRoutes.map((r) => gateCount(r.steps)), [4, 3, 4]);
+  assert.equal(gateCount([]), 0);
+  assert.equal(gateCount(undefined), 0);
+  assert.equal(gateCount([{ gate: null }, { gate: "Merge" }, {}]), 1);
+});
+
+test("isLastStep is true only on the final step", () => {
+  assert.equal(isLastStep(8, 9), true);
+  assert.equal(isLastStep(7, 9), false);
+  assert.equal(isLastStep(0, 9), false);
+  assert.equal(isLastStep(99, 9), true);
+  assert.equal(isLastStep(0, 1), true);
+  assert.equal(isLastStep(0, 0), false);
+  assert.equal(isLastStep(NaN, 3), false);
+});
+
+test("sectionInView: top in the top half, or covering half the viewport", () => {
+  const vh = 720;
+  assert.equal(sectionInView({ top: 64, bottom: 900 }, vh), true);
+  assert.equal(sectionInView({ top: 0, bottom: 800 }, vh), true);
+  assert.equal(sectionInView({ top: 360, bottom: 1200 }, vh), true);
+  assert.equal(sectionInView({ top: 361, bottom: 1200 }, vh), false);
+  assert.equal(sectionInView({ top: 900, bottom: 1700 }, vh), false);
+  assert.equal(sectionInView({ top: -200, bottom: 600 }, vh), true);
+  assert.equal(sectionInView({ top: -700, bottom: 100 }, vh), false);
+  assert.equal(sectionInView({ top: -100, bottom: 1000 }, vh), true);
+  assert.equal(sectionInView(null, vh), false);
+  assert.equal(sectionInView({ top: 0, bottom: 800 }, 0), false);
+});
+
+test("toolBands for the cloud and dispatch routes", () => {
+  const [, cloud, dispatch] = site.journeyRoutes;
+  assert.deepEqual(toolBands(cloud.steps), [
+    { tool: "Linear", from: 0, to: 0 },
+    { tool: "Your team", from: 1, to: 1 },
+    { tool: "GitHub", from: 2, to: 3 },
+    { tool: "Upsun Cloud", from: 4, to: 4 },
+    { tool: "GitHub", from: 5, to: 5 },
+    { tool: "Upsun Cloud", from: 6, to: 6 },
+  ]);
+  assert.deepEqual(toolBands(dispatch.steps), [
+    { tool: "Linear", from: 0, to: 1 },
+    { tool: "Upsun Dispatch", from: 2, to: 3 },
+    { tool: "GitHub", from: 4, to: 5 },
+    { tool: "Your CI and hosting", from: 6, to: 6 },
+    { tool: "GitHub", from: 7, to: 7 },
+    { tool: "Your CI and hosting", from: 8, to: 8 },
+  ]);
 });

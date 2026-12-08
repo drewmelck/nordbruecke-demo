@@ -46,3 +46,24 @@ test("copy follows the brand rules: no em or en dashes", () => {
   assert.ok(!text.includes("—"), "em dash found");
   assert.ok(!text.includes("–"), "en dash found");
 });
+
+test("journey routes: three routes, complete steps, right gates and tools", () => {
+  const routes = site.journeyRoutes;
+  assert.deepEqual(routes.map((r) => r.id), ["full", "cloud", "dispatch"]);
+  assert.equal(routes[0].steps, site.journey.steps);
+  const gates = (r) => r.steps.filter((s) => s.gate).length;
+  assert.deepEqual(routes.map(gates), [4, 3, 4]);
+  for (const r of routes) {
+    assert.ok(r.label && r.summary && r.banner, r.id);
+    assert.ok(["real", "illustrative"].includes(r.status), r.id);
+    assert.ok(unique(ids(r.steps)), `${r.id}: duplicate step id`);
+    for (const s of r.steps) {
+      for (const key of ["id", "tool", "actor", "title", "body", "detail"]) assert.ok(s[key], `${r.id}.${s.id}.${key}`);
+    }
+    const illustrative = r.steps.some((s) => s.illustrative);
+    assert.equal(illustrative, r.status === "illustrative", `${r.id}: illustrative steps must match the route status`);
+  }
+  const tools = (r) => new Set(r.steps.map((s) => s.tool));
+  assert.ok(!tools(routes[1]).has("Upsun Dispatch"), "cloud route must not use Dispatch");
+  assert.ok(!tools(routes[2]).has("Upsun Cloud"), "dispatch route must not use Upsun Cloud");
+});

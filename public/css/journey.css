@@ -1,8 +1,10 @@
 .journey {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--nb-space) * 1.5);
+  gap: 6px;
   min-width: 0;
+  /* Pull the content up so the controls stay above the fold at 1280x720. */
+  margin-top: calc(var(--nb-space) * -7);
 }
 .journey [hidden] { display: none !important; }
 
@@ -15,20 +17,21 @@
 }
 .journey-intro { min-width: 0; flex: 1 1 60%; }
 .journey-title {
-  font-size: 36px;
-  margin: 0 0 var(--nb-space);
+  font-size: 28px;
+  margin: 0 0 4px;
 }
 .journey-sub {
   margin: 0;
   max-width: 40em;
   color: var(--nb-text-muted);
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.4;
 }
 .journey-side {
-  flex: 0 1 340px;
+  flex: 0 1 520px;
   display: flex;
   flex-direction: column;
-  gap: var(--nb-space);
+  gap: 6px;
   min-width: 0;
 }
 .journey-banner {
@@ -39,9 +42,9 @@
 }
 .journey-ticket {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--nb-space) calc(var(--nb-space) * 1.5);
+  align-items: baseline;
+  gap: var(--nb-space);
+  padding: 6px calc(var(--nb-space) * 1.5);
   background: var(--nb-surface);
   border: 1px solid var(--nb-border);
   border-radius: var(--nb-radius);
@@ -52,6 +55,48 @@
   font-size: 16px;
 }
 .journey-ticket-title { font-size: 14px; line-height: 1.3; }
+
+/* Route switcher */
+.journey-switch-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--nb-space) * 2);
+}
+.journey-switch {
+  flex: 0 0 auto;
+  display: inline-flex;
+  padding: 2px;
+  border: 2px solid var(--nb-violet-600);
+  border-radius: 999px;
+  background: var(--nb-surface);
+}
+.journey-switch-button {
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--nb-violet-600);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.journey-switch-button[aria-pressed="true"] {
+  background: var(--nb-violet-600);
+  color: var(--nb-white);
+}
+.journey-switch-button:focus-visible {
+  outline: 2px solid var(--nb-text);
+  outline-offset: 2px;
+}
+.journey-route-summary {
+  margin: 0;
+  min-width: 0;
+  color: var(--nb-text-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
 
 /* Bands */
 .journey-bands {
@@ -74,6 +119,11 @@
 .journey-band-orange { background: var(--nb-orange-600); }
 .journey-band-blue { background: var(--nb-blue-600); }
 .journey-band-pink { background: var(--nb-pink-600); }
+.journey-band-illustrative {
+  background: none;
+  border: 2px dashed var(--nb-text-muted);
+  color: var(--nb-text-muted);
+}
 
 /* Track */
 .journey-track {
@@ -141,6 +191,13 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.journey-station-illustrative .journey-node,
+.journey-station-illustrative.journey-done .journey-node,
+.journey-station-illustrative.journey-current .journey-node {
+  border: 2px dashed var(--nb-text-muted);
+  background: var(--nb-surface);
+  color: var(--nb-text-muted);
+}
 .journey-todo .journey-station-title { color: var(--nb-text-muted); }
 .journey-gate-marker {
   max-width: 100%;
@@ -185,12 +242,13 @@
 .journey-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--nb-space);
-  padding: calc(var(--nb-space) * 1.5) calc(var(--nb-space) * 2);
+  gap: 6px;
+  padding: 10px calc(var(--nb-space) * 2);
   background: var(--nb-surface);
   border: 1px solid var(--nb-border);
   border-radius: var(--nb-radius);
-  min-height: 150px;
+  /* Sized for the last step with its lists, so the controls do not jump. */
+  min-height: 216px;
 }
 .journey-panel-head {
   display: flex;
@@ -215,6 +273,11 @@
   font-size: 13px;
   font-weight: 700;
 }
+.journey-chip-illustrative {
+  background: none;
+  border: 1px dashed var(--nb-text-muted);
+  color: var(--nb-text-muted);
+}
 .journey-panel-body { margin: 0; font-size: 16px; line-height: 1.4; }
 .journey-detail {
   align-self: flex-start;
@@ -226,6 +289,25 @@
   font-family: var(--nb-font-code);
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+/* Keeps and gives up, shown on a route's last step */
+.journey-route-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: calc(var(--nb-space) * 2);
+}
+.journey-route-list-title {
+  margin: 0 0 4px;
+  color: var(--nb-text-muted);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.journey-route-items {
+  margin: 0;
+  padding-left: calc(var(--nb-space) * 2);
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 /* Controls */

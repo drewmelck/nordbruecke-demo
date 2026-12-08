@@ -1,4 +1,7 @@
-import { clampStep, stepStates, toolBands, formatStepOf } from "/js/journey-model.js";
+import {
+  clampStep, stepStates, toolBands, formatStepOf,
+  routeById, routeForKey, isLastStep, sectionInView,
+} from "/js/journey-model.js";
 
 const VIOLET_TOOLS = new Set(["Upsun Dispatch", "Upsun Cloud"]);
 const ROTATION = ["orange", "blue", "pink"];
@@ -31,6 +34,21 @@ function bandColors(bands) {
   });
 }
 
+function isTypingTarget(target) {
+  if (!target || typeof target.closest !== "function") return false;
+  if (target.isContentEditable) return true;
+  return Boolean(target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])"));
+}
+
+function listBlock(heading, items) {
+  const block = el("div", "journey-route-list");
+  block.append(el("h4", "journey-route-list-title", heading));
+  const list = el("ul", "journey-route-items");
+  items.forEach((item) => list.append(el("li", "", item)));
+  block.append(list);
+  return block;
+}
+
 export function mount(el_, site) {
   const root = el_;
   const previous = cleanups.get(root);
@@ -42,20 +60,34 @@ export function mount(el_, site) {
   const text = copy.journey || {};
   const labels = copy.labels || {};
   const actors = labels.actors || {};
+  const routeCopy = (site && site.journeyRouteCopy) || {};
   const data = (site && site.journey) || {};
-  const steps = Array.isArray(data.steps) ? data.steps : [];
   const ticket = data.ticket || {};
-  const total = steps.length;
-  if (total === 0) return;
+
+  // Routes: the data's routes with steps, or today's single journey.
+  const dataRoutes = Array.isArray(site && site.journeyRoutes)
+    ? site.journeyRoutes.filter((r) => r && Array.isArray(r.steps) && r.steps.length > 0)
+    : [];
+  const hasRoutes = dataRoutes.length > 0;
+  const fallbackSteps = Array.isArray(data.steps) ? data.steps : [];
+  const routes = hasRoutes
+    ? dataRoutes
+    : fallbackSteps.length > 0
+      ? [{ id: "full", steps: fallbackSteps, banner: text.simulated }]
+      : [];
+  if (routes.length === 0) return;
 
   ensureStyles();
 
+  let route = routeById(routes, "full");
+  let steps = route.steps;
+  let total = steps.length;
+  let stations = [];
   let i = 0;
 
   const wrap = el("div", "journey");
-  wrap.style.setProperty("--journey-cols", String(total));
 
-  // Header: heading, subline, simulated banner and ticket card.
+  // Header: heading, subline, route banner and ticket card.
   const head = el("div", "journey-head");
   const intro = el("div", "journey-intro");
   intro.append(el("h2", "journey-title", text.title));
@@ -63,7 +95,8 @@ export function mount(el_, site) {
   head.append(intro);
 
   const side = el("div", "journey-side");
-  side.append(el("p", "journey-banner", text.simulated));
+  const banner = el("p", "journey-banner");
+  side.append(banner);
   const card = el("div", "journey-ticket");
   card.append(el("span", "journey-ticket-id", ticket.id));
   card.append(el("span", "journey-ticket-title", ticket.title));
@@ -71,39 +104,35 @@ export function mount(el_, site) {
   head.append(side);
   wrap.append(head);
 
-  // Bands above the track.
-  const bands = toolBands(steps);
-  const colors = bandColors(bands);
+  // Route switcher: one button per route, built once so focus survives a switch.
+  const summary = el("p", "journey-route-summary");
+  const switchButtons = [];
+  if (hasRoutes) {
+    const switchRow = el("div", "journey-switch-row");
+    const group = el("div", "journey-switch");
+    group.setAttribute("role", "group");
+    if (routeCopy.label) group.setAttribute("aria-label", routeCopy.label);
+    routes.forEach((item) => {
+      const button = el("button", "journey-switch-button", item.label || item.id);
+      button.type = "button";
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => selectRoute(item));
+      group.append(button);
+      switchButtons.push(button);
+    });
+    switchRow.append(group, summary);
+    wrap.append(switchRow);
+  }
+
+  // Bands above the track, rebuilt per route.
   const bandRow = el("div", "journey-bands");
-  bands.forEach((band, index) => {
-    const node = el("div", `journey-band journey-band-${colors[index]}`, band.tool);
-    node.style.gridColumn = `${band.from + 1} / ${band.to + 2}`;
-    bandRow.append(node);
-  });
   wrap.append(bandRow);
 
   // Track: stations plus the token layer, all on the same grid.
   const track = el("div", "journey-track");
-  const stations = steps.map((step, index) => {
-    const button = el("button", "journey-station");
-    button.type = "button";
-    button.style.gridColumn = String(index + 1);
-    button.style.gridRow = "1";
-    button.append(el("span", "journey-node", index + 1));
-    button.append(el("span", "journey-station-title", step.title));
-    if (step.gate) {
-      button.classList.add("journey-station-gated");
-      button.append(el("span", "journey-gate-marker", step.gate));
-    }
-    button.addEventListener("click", () => go(index));
-    track.append(button);
-    return button;
-  });
-
   const tokenLayer = el("div", "journey-token-layer");
   tokenLayer.setAttribute("aria-hidden", "true");
   tokenLayer.append(el("span", "journey-token", ticket.id));
-  track.append(tokenLayer);
   wrap.append(track);
 
   // Detail panel.
@@ -113,10 +142,12 @@ export function mount(el_, site) {
   const panelTitle = el("h3", "journey-panel-title");
   const badge = el("span", "journey-actor");
   const chip = el("span", "journey-chip");
-  panelHead.append(panelTitle, badge, chip);
+  const illustrativeChip = el("span", "journey-chip journey-chip-illustrative", routeCopy.illustrative);
+  panelHead.append(panelTitle, badge, chip, illustrativeChip);
   const panelBody = el("p", "journey-panel-body");
   const panelDetail = el("code", "journey-detail");
-  panel.append(panelHead, panelBody, panelDetail);
+  const routeLists = el("div", "journey-route-lists");
+  panel.append(panelHead, panelBody, panelDetail, routeLists);
   wrap.append(panel);
 
   // Controls.
@@ -132,6 +163,60 @@ export function mount(el_, site) {
   wrap.append(controls);
 
   root.append(wrap);
+
+  function buildBands() {
+    const bands = toolBands(steps);
+    const illustrative = bands.map((band) =>
+      steps.slice(band.from, band.to + 1).every((step) => step.illustrative === true));
+    // Illustrative bands stay out of the rotation, so other colors do not shift.
+    const solid = bandColors(bands.filter((_, index) => !illustrative[index]));
+    let used = 0;
+    bandRow.replaceChildren();
+    bands.forEach((band, index) => {
+      const style = illustrative[index] ? "illustrative" : solid[used++];
+      const node = el("div", `journey-band journey-band-${style}`, band.tool);
+      node.style.gridColumn = `${band.from + 1} / ${band.to + 2}`;
+      bandRow.append(node);
+    });
+  }
+
+  function buildTrack() {
+    track.replaceChildren();
+    stations = steps.map((step, index) => {
+      const button = el("button", "journey-station");
+      button.type = "button";
+      button.style.gridColumn = String(index + 1);
+      button.style.gridRow = "1";
+      button.append(el("span", "journey-node", index + 1));
+      button.append(el("span", "journey-station-title", step.title));
+      if (step.illustrative === true) button.classList.add("journey-station-illustrative");
+      if (step.gate) {
+        button.classList.add("journey-station-gated");
+        button.append(el("span", "journey-gate-marker", step.gate));
+      }
+      button.addEventListener("click", () => go(index));
+      track.append(button);
+      return button;
+    });
+    track.append(tokenLayer);
+  }
+
+  function selectRoute(next_) {
+    route = next_;
+    steps = route.steps;
+    total = steps.length;
+    i = 0;
+    wrap.style.setProperty("--journey-cols", String(total));
+    banner.textContent = route.banner || text.simulated || "";
+    summary.textContent = route.summary || "";
+    summary.hidden = !route.summary;
+    switchButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(routes[index] === route));
+    });
+    buildBands();
+    buildTrack();
+    render();
+  }
 
   function render() {
     const states = stepStates(steps, i);
@@ -154,9 +239,19 @@ export function mount(el_, site) {
       chip.textContent = "";
       chip.hidden = true;
     }
+    illustrativeChip.hidden = !(step.illustrative === true && routeCopy.illustrative);
     panelBody.textContent = step.body || "";
     panelDetail.textContent = step.detail || "";
     panelDetail.hidden = !step.detail;
+
+    routeLists.replaceChildren();
+    const keeps = Array.isArray(route.keeps) ? route.keeps : [];
+    const givesUp = Array.isArray(route.givesUp) ? route.givesUp : [];
+    if (isLastStep(i, total)) {
+      if (routeCopy.keeps && keeps.length > 0) routeLists.append(listBlock(routeCopy.keeps, keeps));
+      if (routeCopy.givesUp && givesUp.length > 0) routeLists.append(listBlock(routeCopy.givesUp, givesUp));
+    }
+    routeLists.hidden = routeLists.childElementCount === 0;
 
     back.disabled = i <= 0;
     next.disabled = i >= total - 1;
@@ -183,13 +278,25 @@ export function mount(el_, site) {
     render();
     event.preventDefault();
   };
-  const onReset = () => go(0);
+  const onReset = () => selectRoute(routeById(routes, "full"));
+  // Keys 1 to 3 pick a route, only while this section is on screen.
+  const onKey = (event) => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (isTypingTarget(event.target)) return;
+    const picked = routeForKey(routes, event.key);
+    if (!picked) return;
+    if (!sectionInView(section.getBoundingClientRect(), window.innerHeight)) return;
+    event.preventDefault();
+    selectRoute(picked);
+  };
   section.addEventListener("deck:step", onStep);
   section.addEventListener("deck:reset", onReset);
+  if (hasRoutes) document.addEventListener("keydown", onKey);
   cleanups.set(root, () => {
     section.removeEventListener("deck:step", onStep);
     section.removeEventListener("deck:reset", onReset);
+    document.removeEventListener("keydown", onKey);
   });
 
-  render();
+  selectRoute(route);
 }
