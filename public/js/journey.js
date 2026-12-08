@@ -5,6 +5,7 @@ import {
 } from "/js/journey-model.js";
 import { iconNode } from "/js/role-icons.js";
 import { figureNode } from "/js/figures.js";
+import { artifactFor, renderArtifact } from "/js/journey-artifacts.js";
 
 const ROTATION = ["orange", "blue", "pink"];
 
@@ -99,6 +100,7 @@ export function mount(el_, site) {
   const who = (site && site.journeyWho) || null;
   const detail = (site && site.journeyTicketDetail) || null;
   const castById = (id) => cast.find((entry) => entry && entry.id === id) || null;
+  const artifacts = (site && site.journeyArtifacts) || null;
   const assignee = detail ? castById(detail.assignee) : null;
 
   // Routes: the data's routes with steps, or today's single journey.
@@ -199,7 +201,10 @@ export function mount(el_, site) {
   const panelDetail = el("code", "journey-detail");
   const overview = el("div", "journey-overview");
   const routeLists = el("div", "journey-route-lists");
-  panel.append(panelHead, panelBody, panelDetail, overview, routeLists);
+  const artifactSlot = el("div", "journey-artifact-slot");
+  const panelRow = el("div", "journey-panel-row");
+  panelRow.append(artifactSlot, routeLists);
+  panel.append(panelHead, panelBody, panelDetail, overview, panelRow);
   wrap.append(panel);
 
   // Controls.
@@ -369,8 +374,15 @@ export function mount(el_, site) {
     const showOverview = step.id === "define" && renderOverview();
     overview.hidden = !showOverview;
     // On "Write the ticket" the overview replaces the detail line, which repeats the card.
+    // Every other step shows what is happening: a log, a card or a comment thread.
+    const artifact = showOverview ? null : artifactFor(artifacts, route.id, step.id);
+    const artifactNode = artifact
+      ? renderArtifact(artifact, { person: castById, avatar, illustrativeLabel: routeCopy.illustrative })
+      : null;
+    artifactSlot.replaceChildren(...(artifactNode ? [artifactNode] : []));
+    artifactSlot.hidden = !artifactNode;
     panelDetail.textContent = step.detail || "";
-    panelDetail.hidden = !step.detail || showOverview;
+    panelDetail.hidden = !step.detail || showOverview || Boolean(artifactNode);
 
     routeLists.replaceChildren();
     const keeps = Array.isArray(route.keeps) ? route.keeps : [];
