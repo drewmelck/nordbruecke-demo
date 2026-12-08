@@ -1,0 +1,128 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--nb-space) * 3);
+  padding: calc(var(--nb-space) * 2) calc(var(--nb-space) * 4);
+  background: var(--nb-surface);
+  border-bottom: 1px solid var(--nb-border);
+}
+
+.site-brand {
+  color: var(--nb-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: calc(var(--nb-space) * 3);
+}
+
+.site-nav a {
+  color: var(--nb-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--nb-accent);
+}
+
+.site-section {
+  min-height: 100vh;
+  max-width: var(--nb-max);
+  margin: 0 auto;
+  padding: calc(var(--nb-space) * 10) calc(var(--nb-space) * 4);
+  scroll-margin-top: calc(var(--nb-space) * 8);
+}
+
+.site-hero,
+.site-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.site-eyebrow {
+  margin: 0 0 calc(var(--nb-space) * 2);
+  color: var(--nb-accent);
+  font-family: var(--nb-font-code);
+  font-weight: 500;
+}
+
+.site-hero-title {
+  max-width: 18ch;
+  font-size: 64px;
+}
+
+.site-cta-title {
+  font-size: 48px;
+}
+
+.site-subline {
+  max-width: 40em;
+  margin: 0 0 calc(var(--nb-space) * 4);
+  color: var(--nb-text-muted);
+  font-size: 22px;
+}
+
+.site-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--nb-space) * 6);
+  margin: 0 0 calc(var(--nb-space) * 5);
+}
+
+.site-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-stat-value {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.site-stat-label {
+  color: var(--nb-text-muted);
+}
+
+.site-button {
+  display: inline-block;
+  padding: calc(var(--nb-space) * 1.5) calc(var(--nb-space) * 3);
+  background: var(--nb-accent);
+  color: var(--nb-white);
+  border-radius: var(--nb-radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-button:hover,
+.site-button:focus-visible {
+  background: var(--nb-neutral-800);
+}
+
+.site-placeholder {
+  margin: 0;
+  color: var(--nb-text-muted);
+}
+
+.site-footer {
+  padding: calc(var(--nb-space) * 3) calc(var(--nb-space) * 4);
+  border-top: 1px solid var(--nb-border);
+  color: var(--nb-text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.site-footer p {
+  max-width: var(--nb-max);
+  margin: 0 auto;
+}

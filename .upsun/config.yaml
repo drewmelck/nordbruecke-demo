@@ -1,0 +1,18 @@
+applications:
+  site:
+    source:
+      root: "/"
+    type: "nodejs:22"
+    build:
+      flavor: none
+    web:
+      commands:
+        start: "node server.js"
+
+routes:
+  "https://{default}/":
+    type: upstream
+    upstream: "site:http"
+  "https://www.{default}/":
+    type: redirect
+    to: "https://{default}/"
