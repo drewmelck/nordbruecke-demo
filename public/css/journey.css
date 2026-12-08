@@ -555,3 +555,13 @@
   display: block;
 }
 .journey-avatar-lg.journey-avatar-icon svg { width: 58%; height: 58%; }
+
+/* Little characters inside avatars: drawn in full color on a white disc. */
+.journey-avatar-figure {
+  background: var(--nb-white);
+  border: 1.5px solid var(--nb-border);
+  overflow: hidden;
+}
+.journey-avatar-figure svg { width: 100%; height: 100%; display: block; }
+.journey-avatar-agent.journey-avatar-figure { border-color: var(--nb-violet-300); }
+.journey-todo .journey-avatar-figure { filter: grayscale(0.6); }

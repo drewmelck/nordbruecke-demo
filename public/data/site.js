@@ -352,3 +352,127 @@ export const journeyTicketDetail = {
     merge: "Done", deploy: "Done",
   },
 };
+
+// What the audience sees at each step: a log, a card or a comment thread.
+// Keys are "route.step" for one route, or "step" for every route. Illustrative unless noted.
+export const journeyArtifacts = {
+  trigger: {
+    kind: "comments", title: "Linear · HAF-142",
+    items: [
+      { who: "jonas", text: "Delegates HAF-142 to Upsun Dispatch.", code: "Delegate → Upsun Dispatch" },
+      { who: "planner", text: "Linear opens an agent session with Upsun Dispatch." },
+      { text: "On GitHub, the same trigger is a comment that holds only this:", code: "@upsun-dispatch implement" },
+    ],
+  },
+  plan: {
+    kind: "card", title: "Plan posted on HAF-142",
+    rows: [
+      ["Summary", "Filter shipments by delivery window, kept in the URL"],
+      ["Complexity", "simple"],
+      ["Assumptions", "Every shipment has an arrival estimate"],
+      ["Risks", "Delivery windows in other time zones"],
+    ],
+    list: ["src/Shipment/DeliveryWindowFilter.php", "src/Controller/ShipmentListController.php", "templates/shipment/list.html.twig"],
+  },
+  build: {
+    kind: "log", title: "Dispatch run · build and self-check",
+    lines: [
+      "Fresh clone of hafenlicht/shipment-tracker",
+      "Write src/Shipment/DeliveryWindowFilter.php",
+      "Update src/Controller/ShipmentListController.php",
+      "Update templates/shipment/list.html.twig",
+      "Critic: no fatal findings",
+    ],
+  },
+  pr: {
+    kind: "card", title: "Pull request #142",
+    rows: [
+      ["Branch", "upsun-dispatch/HAF-142 → main"],
+      ["Changes", "3 files · +86 −12"],
+      ["Linked", "HAF-142 in Linear"],
+    ],
+    comment: { who: "coder", text: "Opened a pull request for this issue." },
+  },
+  review: {
+    kind: "comments", title: "Pull request #142 · review",
+    items: [
+      { who: "reviewer", text: "DeliveryWindowFilter.php line 42: compare times in the window's own time zone.", code: "Review · 2 comments" },
+      { who: "jonas", text: "Asks Dispatch to apply the fix. The run reuses the same branch." },
+      { who: "elif", text: "Approved." },
+    ],
+  },
+  preview: {
+    kind: "card", title: "Upsun Cloud · environment pr-142",
+    rows: [
+      ["Status", "Active"],
+      ["Region", "de-2 · Google Cloud"],
+      ["Data", "Cloned from production"],
+    ],
+    comment: { who: "katrin", text: "Tested on the preview link. The filter does what we asked. Approved." },
+  },
+  merge: {
+    kind: "log", title: "GitHub · pull request #142",
+    lines: [
+      "$ Merge pull request #142 from upsun-dispatch/HAF-142",
+      "Code review passed · 1 approval",
+      "Branch upsun-dispatch/HAF-142 deleted",
+    ],
+  },
+  deploy: {
+    kind: "log", title: "Upsun Cloud · main",
+    lines: [
+      "Building application",
+      "Deploying to production in de-2 (Google Cloud)",
+      "Environment is live",
+    ],
+  },
+  "cloud.build": {
+    kind: "log", title: "Jonas Becker · terminal",
+    lines: [
+      "$ git checkout -b feature/haf-142-delivery-window",
+      "Pairs with Nordbrücke's coding agent on the filter",
+      "$ git commit -m \"Add delivery-window filter (HAF-142)\"",
+      "$ git push origin feature/haf-142-delivery-window",
+    ],
+  },
+  "cloud.pr": {
+    kind: "card", title: "Pull request #142",
+    rows: [
+      ["Branch", "feature/haf-142-delivery-window → main"],
+      ["Changes", "3 files · +79 −10"],
+      ["Linked", "HAF-142 in Linear"],
+    ],
+  },
+  "cloud.review": {
+    kind: "comments", title: "Pull request #142 · review",
+    items: [
+      { who: "elif", text: "ShipmentListController.php: keep the filter in the URL, so a view can be shared." },
+      { who: "jonas", text: "Done. Pushed a fix." },
+      { who: "elif", text: "Approved." },
+    ],
+  },
+  "cloud.merge": {
+    kind: "log", title: "GitHub · pull request #142",
+    lines: [
+      "$ Merge pull request #142 from feature/haf-142-delivery-window",
+      "Checks passed · 1 approval",
+    ],
+  },
+  "dispatch.test": {
+    kind: "log", title: "Nordbrücke CI", illustrative: true,
+    lines: [
+      "$ run test suite",
+      "Tests passed",
+      "Deployed to shared staging",
+      "Katrin Ahlers checks it on staging and approves",
+    ],
+  },
+  "dispatch.deploy": {
+    kind: "log", title: "Nordbrücke pipeline", illustrative: true,
+    lines: [
+      "Building image",
+      "Deploying to the client's cloud account",
+      "Health check passed",
+    ],
+  },
+};
