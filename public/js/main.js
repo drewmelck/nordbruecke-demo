@@ -31,10 +31,12 @@ function renderHero(site) {
   hero.append(el("p", "site-subline", text(site, "copy.hero.sub")));
 
   const stats = heroStats(site);
+  // A figure in copy.hero.statValues replaces the counted one, for example "200+" clients.
+  const values = (site && site.copy && site.copy.hero && site.copy.hero.statValues) || {};
   const row = el("div", "site-stats");
   for (const key of ["clients", "regions", "clouds", "gates"]) {
     const item = el("div", "site-stat");
-    item.append(el("span", "site-stat-value", stats[key]));
+    item.append(el("span", "site-stat-value", values[key] ?? stats[key]));
     item.append(el("span", "site-stat-label", text(site, `copy.hero.stats.${key}`)));
     row.append(item);
   }

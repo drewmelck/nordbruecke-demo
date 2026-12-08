@@ -157,3 +157,12 @@
     transform: none;
   }
 }
+
+/* Smaller size and balanced wrapping keep "Hundreds of clients. One way to ship." on two lines.
+   The two-class selector ties with `.site-hero > :not(.site-hero-art)` (52%) and comes later,
+   so the 20ch cap replaces the 52% column cap for the title only. */
+.site-hero > .site-hero-title {
+  max-width: 20ch;
+  font-size: 56px;
+  text-wrap: balance;
+}
