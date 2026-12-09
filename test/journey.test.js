@@ -179,7 +179,7 @@ test("ticketStatus maps a step to a status, else In progress", () => {
 });
 
 test("toolColor gives one color per tool", () => {
-  assert.equal(toolColor("Linear"), "grey");
+  assert.equal(toolColor("Linear"), "black");
   assert.equal(toolColor("GitHub"), "blue");
   assert.equal(toolColor("Your team"), "navy");
   assert.equal(toolColor("Upsun Dispatch"), "violet");

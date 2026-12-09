@@ -92,7 +92,7 @@ export function ticketStatus(detail, stepId) {
 // One color per tool, the same on every route. Null for an unknown tool.
 export function toolColor(tool) {
   switch (tool) {
-    case "Linear": return "grey";
+    case "Linear": return "black";
     case "GitHub": return "blue";
     case "Your team": return "navy";
     case "Upsun Dispatch":
